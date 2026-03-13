@@ -1,0 +1,3734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precipitation Reaction Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+/* ================================================================
+   DESIGN TOKENS — three themes
+================================================================ */
+:root {
+  /* ── BASE SURFACES — deep midnight with a warm-blue tint ── */
+  --bg:#0d0f1a; --panel:#13162b; --card:#1a1e35; --border:#272d52;
+  /* ── ACCENT TRIO — electric lime · hot coral · cyan ── */
+  --accent:#c8ff3e; --accent2:#ff4d6d; --accent3:#00e5ff;
+  /* ── UTILITY ── */
+  --warn:#ffbe0b; --red:#ff4d6d; --text:#edf0ff; --muted:#7880a8;
+  /* ── HEADER gradient ── */
+  --header-a:#181d38; --header-b:#0d0f1a;
+  /* ── ION PARTICLE COLORS — vivid, distinct ── */
+  --color-Ag:#ffd60a;--color-NO3:#c8ff3e;--color-Na:#00e5ff;
+  --color-Cl:#ff4d6d;--color-Ba:#bf5af2;--color-SO4:#ff9f0a;
+  --color-Ca:#30d158;--color-CO3:#64d2ff;--color-Cu:#00e5ff;
+  --color-K:#ff6b81; --color-OH:#34c759; --color-Pb:#8e8ea0;
+  --color-NH4:#ffd60a;--color-PO4:#ff453a;--color-Fe3:#ff9f0a;
+  --color-Mg:#30d158;--color-Zn:#5ac8fa; --color-Co:#ff6eb4;   --color-generic:#bf5af2;
+  --radius:16px; --radius-sm:10px;
+}
+body.theme-teacher{
+  /* Forest-acid: deep green night + lime accents */
+  --bg:#080f0a;--panel:#0d1a0f;--card:#112014;--border:#1e3a24;
+  --accent:#39ff14;--accent2:#ffbe0b;--accent3:#00e5a0;
+  --warn:#ff9f0a;--red:#ff453a;--text:#e4f5e9;--muted:#5a9e6a;
+  --header-a:#0a1f0d;--header-b:#060e07;
+}
+body.theme-regents{
+  /* Deep violet + electric purple accents */
+  --bg:#09070f;--panel:#110e1e;--card:#18152c;--border:#2c2650;
+  --accent:#bf5af2;--accent2:#ffd60a;--accent3:#5ac8fa;
+  --warn:#ffd60a;--red:#ff453a;--text:#ece7ff;--muted:#8a7fb5;
+  --header-a:#1a1535;--header-b:#090712;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;transition:background .4s,color .3s;background-image:radial-gradient(ellipse at 20% 50%,rgba(200,255,62,.03) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(0,229,255,.03) 0%,transparent 50%);background-attachment:fixed;}
+
+/* ── HEADER ── */
+header{background:linear-gradient(135deg,var(--header-a) 0%,var(--header-b) 60%,#0d0f1a 100%);border-bottom:1px solid var(--border);box-shadow:0 1px 0 rgba(200,255,62,.07);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;transition:background .4s;}
+header h1{font-size:1.35rem;font-weight:700;letter-spacing:-.3px;background:linear-gradient(100deg,var(--accent),var(--accent3),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+header .subtitle{font-size:.75rem;color:var(--muted);}
+header .attribution{font-size:.65rem;color:var(--muted);opacity:.7;margin-top:2px;letter-spacing:.2px;}
+.header-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.mode-toggle-wrap{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:24px;padding:4px 6px;}
+.mode-toggle-label{font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:18px;cursor:pointer;transition:all .25s;color:var(--muted);user-select:none;}
+.mode-toggle-label.active{background:var(--accent);color:#000;font-weight:700;box-shadow:0 0 10px rgba(200,255,62,.3);}
+.mode-toggle-divider{color:var(--border);font-size:.8rem;}
+.teacher-badge,.regents-badge{display:none;align-items:center;gap:6px;border-radius:20px;padding:4px 12px;font-size:.75rem;font-weight:700;}
+.teacher-badge{background:rgba(74,222,128,.15);border:1px solid var(--accent);color:var(--accent);}
+.regents-badge{background:rgba(167,139,250,.15);border:1px solid var(--accent);color:var(--accent);}
+body.theme-teacher .teacher-badge{display:flex;}
+body.theme-regents .regents-badge{display:flex;}
+.app-mode-btns{display:flex;gap:6px;}
+.app-mode-btn{padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:.75rem;cursor:pointer;transition:all .2s;}
+.app-mode-btn.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700;box-shadow:0 0 12px rgba(200,255,62,.35);}
+.app-mode-btn:hover:not(.active){border-color:var(--accent);color:var(--accent);}
+
+/* ── LAYOUT ── */
+main{flex:1;display:grid;grid-template-columns:280px 1fr 300px;gap:16px;padding:16px;overflow:hidden;}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 0 0 1px rgba(200,255,62,.03),0 4px 24px rgba(0,0,0,.35);padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:calc(100vh - 118px);transition:background .4s,border-color .3s;}
+body.theme-regents main{grid-template-columns:1fr 340px;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;transition:background .4s,border-color .3s;box-shadow:0 2px 12px rgba(0,0,0,.2);}
+.card-title{font-size:.68rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+
+/* ── TEACHER JUMP ── */
+.teacher-jump-panel{display:none;background:rgba(57,255,20,.06);border:1.5px solid var(--accent);border-radius:var(--radius-sm);padding:12px;}
+body.theme-teacher .teacher-jump-panel{display:block;}
+.teacher-jump-title{font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.teacher-jump-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.jump-btn{padding:6px 4px;font-size:.72rem;font-weight:600;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;text-align:center;transition:all .15s;line-height:1.3;}
+.jump-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(57,255,20,.08);}
+.jump-btn.active{background:var(--accent);border-color:var(--accent);color:#000;}
+.jump-btn:disabled{opacity:.3;cursor:not-allowed;}
+
+/* ── FORM CONTROLS ── */
+select{width:100%;padding:9px 12px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:.9rem;cursor:pointer;outline:none;transition:border-color .2s,box-shadow .2s;font-family:inherit;}
+select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,255,62,.1);}
+.btn{width:100%;padding:10px;border-radius:var(--radius-sm);border:none;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-primary{background:var(--accent);color:#000;font-weight:700;letter-spacing:.2px;box-shadow:0 0 18px rgba(200,255,62,.35);}
+.btn-primary:hover{filter:brightness(1.1);box-shadow:0 0 28px rgba(200,255,62,.55);transform:translateY(-1px);}
+.btn-secondary{background:var(--card);border:1.5px solid var(--border);color:var(--text);}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ── ION CHIPS ── */
+.ion-list{display:flex;flex-wrap:wrap;gap:6px;}
+.ion-chip{padding:4px 10px;border-radius:20px;font-size:.82rem;font-weight:700;background:rgba(200,255,62,.1);border:1px solid rgba(200,255,62,.25);color:var(--text);}
+.ion-chip.spectator{opacity:.4;text-decoration:line-through;}
+
+/* ── EQUATIONS ── */
+.equation{font-family:'JetBrains Mono',monospace;font-size:1rem;line-height:1.85;color:var(--text);background:var(--bg);border-radius:var(--radius-sm);padding:14px 16px;border-left:3px solid var(--accent);word-break:break-word;margin-top:8px;}
+.equation .ppt{color:var(--accent2);font-weight:700;}
+.equation .aq{color:var(--accent3);}
+.equation .spectator-strike{opacity:.35;}
+
+/* ── STEP SYSTEM ── */
+/* Container: space cards apart so each step feels like its own section */
+#stepsContainer > .card{margin-bottom:14px;}
+#stepsContainer > .card:last-child{margin-bottom:0;}
+
+.step-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.step-badge{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--accent);color:#000;
+  font-size:.8rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 0 12px rgba(200,255,62,.45);
+}
+.step-badge.done{background:var(--accent3);color:#000;box-shadow:0 0 12px rgba(0,229,255,.45);}
+.step-label{font-size:.65rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:2px;}
+.step-badge.done ~ .step-title-row .step-label{color:var(--accent3);}
+.step-title{font-size:1.05rem;font-weight:800;flex:1;color:var(--text);}
+.step-body{font-size:.95rem;line-height:1.75;color:#e8ecff;padding-top:2px;}
+.step-body p{margin-bottom:12px;}
+.step-body p:last-child{margin-bottom:0;}
+.step-body p:last-child{margin-bottom:0;}
+/* Card padding — more breathing room */
+#stepsContainer > .card{padding:18px 20px;}
+.progress-bar-wrap{background:var(--bg);border-radius:20px;height:6px;overflow:hidden;margin-bottom:4px;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));border-radius:20px;transition:width .5s ease;box-shadow:0 0 8px rgba(200,255,62,.5);}
+.progress-label{font-size:.72rem;color:var(--muted);text-align:right;}
+
+/* ── MC OPTIONS ── */
+.mc-option{width:100%;text-align:left;padding:11px 16px;margin-bottom:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:.92rem;cursor:pointer;transition:all .2s;}
+.mc-option:hover:not(:disabled){border-color:var(--accent);background:rgba(200,255,62,.06);box-shadow:0 0 0 1px rgba(200,255,62,.15);}
+.mc-option.correct{border-color:var(--accent3);background:rgba(0,229,255,.1);color:var(--accent3);box-shadow:0 0 0 1px rgba(0,229,255,.2);}
+.mc-option.wrong{border-color:var(--red);background:rgba(255,92,92,.1);color:var(--red);}
+.mc-option:disabled{cursor:default;}
+
+/* Select-2 product tile mechanic */
+.s2-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.s2-tile{
+  padding:14px 16px;border-radius:var(--radius-sm);
+  border:2px solid var(--border);background:var(--bg);
+  color:var(--text);font-size:.92rem;font-family:'JetBrains Mono',monospace;
+  cursor:pointer;text-align:center;transition:all .2s;
+  position:relative;
+}
+.s2-tile:hover:not(:disabled){border-color:var(--accent);background:rgba(200,255,62,.06);}
+.s2-tile.selected{
+  border-color:var(--accent);background:rgba(200,255,62,.12);
+  color:var(--accent);box-shadow:0 0 0 1px rgba(200,255,62,.3);
+}
+.s2-tile.selected::after{
+  content:'✓';position:absolute;top:6px;right:9px;
+  font-size:.7rem;font-weight:900;color:var(--accent);
+}
+.s2-tile.correct{border-color:var(--accent3);background:rgba(0,229,255,.12);color:var(--accent3);}
+.s2-tile.wrong{border-color:var(--red);background:rgba(255,92,92,.1);color:var(--red);}
+.s2-tile.reactant-reveal{opacity:.45;border-style:dashed;}
+.s2-tile:disabled{cursor:default;}
+.s2-check-btn{
+  width:100%;margin-top:12px;padding:12px;border-radius:var(--radius-sm);
+  border:none;font-size:.92rem;font-weight:700;cursor:pointer;
+  background:var(--accent);color:#000;
+  box-shadow:0 0 16px rgba(200,255,62,.35);
+  transition:all .2s;display:none;
+}
+.s2-check-btn.show{display:block;}
+.s2-check-btn:hover{filter:brightness(1.1);box-shadow:0 0 24px rgba(200,255,62,.5);}
+.s2-select-hint{font-size:.8rem;color:var(--muted);margin-top:8px;text-align:center;}
+.feedback-box{padding:12px 14px;border-radius:var(--radius-sm);font-size:.84rem;line-height:1.6;margin-top:10px;}
+.feedback-box.ok{background:rgba(67,232,176,.1);border:1px solid var(--accent3);color:var(--accent3);}
+.feedback-box.err{background:rgba(255,92,92,.1);border:1px solid var(--red);color:#ff8f8f;}
+.feedback-box.info{background:rgba(200,255,62,.08);border:1px solid var(--accent);color:var(--accent);}
+
+/* ── SOLUBILITY SIDEBAR ── */
+.rule-box{background:rgba(255,179,71,.1);border:1px solid var(--warn);border-radius:var(--radius-sm);padding:10px 12px;font-size:.82rem;color:var(--warn);line-height:1.5;}
+.solubility-table{font-size:.78rem;line-height:1.6;}
+.table-f-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(200,255,62,.08);border:1px solid var(--accent);border-radius:var(--radius-sm);color:var(--accent);font-size:.78rem;font-weight:700;cursor:pointer;margin-bottom:6px;transition:background .2s;}
+.table-f-toggle:hover{background:rgba(200,255,62,.15);}
+.toggle-arrow{font-size:.7rem;}
+.sol-rule{padding:5px 8px;border-radius:5px;margin-bottom:4px;background:rgba(255,255,255,.03);border-left:2px solid var(--border);}
+.sol-rule.highlight{border-left-color:var(--warn);background:rgba(255,179,71,.07);}
+.sol-ion{display:block;font-weight:700;color:var(--text);font-size:.78rem;margin-bottom:1px;}
+.sol-text{display:block;color:var(--muted);font-size:.74rem;line-height:1.4;}
+
+/* ── RULE APPLIED BOX ── */
+.rule-applied-box{border-radius:var(--radius-sm);padding:11px 13px;border:1.5px solid;font-size:.82rem;line-height:1.5;}
+.rule-applied-box.rule-soluble{border-color:rgba(67,232,176,.4);background:rgba(67,232,176,.06);}
+.rule-applied-box.rule-insoluble{border-color:rgba(255,126,179,.7);background:linear-gradient(135deg,rgba(255,126,179,.10),rgba(255,90,140,.04));box-shadow:0 0 0 1px rgba(255,126,179,.15),inset 3px 0 0 var(--accent2);}
+.rule-applied-header{font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--warn);margin-bottom:7px;}
+.rule-applied-source{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);}
+.rule-applied-row{display:flex;gap:8px;margin-bottom:3px;}
+.rule-applied-label{flex-shrink:0;width:76px;color:var(--muted);font-size:.78rem;}
+.rule-applied-value{color:var(--text);}
+.rule-exception{color:var(--warn);font-weight:600;}
+.rule-applied-verdict{margin-top:8px;padding-top:7px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.rule-applied-formula{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.95rem;color:var(--text);}
+.ppt-callout{margin-top:10px;padding:10px 14px;border-radius:var(--radius-sm);background:linear-gradient(90deg,rgba(255,126,179,.15),rgba(255,90,140,.05));border:1.5px solid var(--accent2);display:flex;align-items:flex-start;gap:10px;}
+.ppt-callout-icon{font-size:1.3rem;line-height:1;flex-shrink:0;margin-top:1px;}
+.ppt-callout-body{font-size:.83rem;line-height:1.55;}
+.ppt-callout-title{font-weight:700;color:var(--accent2);font-size:.85rem;margin-bottom:3px;}
+.ppt-callout-rule{font-size:.8rem;color:var(--text);padding:5px 8px;margin-top:5px;background:rgba(0,0,0,.25);border-radius:5px;border-left:2px solid var(--warn);}
+.ppt-callout-verdict{margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;color:var(--accent2);letter-spacing:.2px;}
+
+/* ── TEACHER REVEAL ── */
+.teacher-reveal{display:none;margin-top:10px;padding:11px 13px;border-radius:var(--radius-sm);background:rgba(200,255,62,.05);border:1.5px dashed var(--accent);font-size:.82rem;line-height:1.6;}
+body.theme-teacher .teacher-reveal{display:block;}
+.teacher-reveal-label{font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+
+/* ── SIMULATION ── */
+canvas{width:100%;border-radius:var(--radius-sm);background:#0b0d1c;border:1px solid var(--border);display:block;box-shadow:inset 0 0 40px rgba(0,0,0,.4);}
+.canvas-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:.73rem;color:var(--muted);}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* ── FIND THE MISTAKE ── */
+.mistake-header{text-align:center;padding:14px;background:rgba(255,77,109,.07);border:1px solid rgba(255,77,109,.5);border-radius:var(--radius-sm);font-size:.85rem;color:#ff8f8f;margin-bottom:10px;box-shadow:0 0 0 1px rgba(255,77,109,.1);}
+.mistake-work{font-family:'JetBrains Mono',monospace;font-size:.88rem;line-height:2;padding:12px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:12px;}
+.error-highlight{background:rgba(255,92,92,.25);border-bottom:2px solid var(--red);padding:1px 3px;border-radius:3px;}
+
+/* ── REGENTS PRACTICE ── */
+#regentsPanel{display:flex;flex-direction:column;gap:16px;}
+.regents-scorebar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;}
+.regents-score-item{text-align:center;}
+.regents-score-num{font-size:1.5rem;font-weight:800;color:var(--accent);line-height:1;text-shadow:0 0 20px rgba(200,255,62,.4);}
+.regents-score-lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.regents-progress-wrap{flex:1;min-width:120px;}
+.regents-progress-bar{height:6px;background:var(--bg);border-radius:10px;overflow:hidden;margin-top:4px;}
+.regents-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));box-shadow:0 0 6px rgba(200,255,62,.4);border-radius:10px;transition:width .4s;}
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 4px 32px rgba(0,0,0,.3),0 0 0 1px rgba(200,255,62,.04);}
+.quiz-qtype{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.68rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;background:rgba(200,255,62,.12);border:1px solid var(--accent);color:var(--accent);margin-bottom:4px;}
+.quiz-stem{font-size:1rem;font-weight:600;line-height:1.5;color:var(--text);}
+.quiz-reaction{font-family:'JetBrains Mono',monospace;font-size:.95rem;background:var(--bg);border-radius:var(--radius-sm);padding:12px;border-left:3px solid var(--accent);color:var(--text);line-height:1.8;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;}
+.quiz-option{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:.88rem;cursor:pointer;text-align:left;transition:all .2s;line-height:1.4;}
+.quiz-option:hover:not(:disabled){border-color:var(--accent);background:rgba(200,255,62,.05);box-shadow:0 0 0 1px rgba(200,255,62,.12);}
+.quiz-option .opt-letter{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--border);color:var(--text);font-weight:700;font-size:.75rem;display:flex;align-items:center;justify-content:center;}
+.quiz-option.correct{border-color:var(--accent3);background:rgba(67,232,176,.1);}
+.quiz-option.correct .opt-letter{background:var(--accent3);color:#000;}
+.quiz-option.wrong{border-color:var(--red);background:rgba(255,92,92,.08);}
+.quiz-option.wrong .opt-letter{background:var(--red);color:#fff;}
+.quiz-option:disabled{cursor:default;}
+
+/* Regents feedback — expanded with validation indicators */
+.quiz-feedback{border-radius:var(--radius-sm);padding:14px;font-size:.85rem;line-height:1.6;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:rgba(67,232,176,.08);border:1.5px solid var(--accent3);}
+.quiz-feedback.err{background:rgba(248,113,113,.08);border:1.5px solid var(--red);}
+.fb-label{font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;}
+.quiz-feedback.ok .fb-label{color:var(--accent3);}
+.quiz-feedback.err .fb-label{color:var(--red);}
+.fb-correct-eq{font-family:'JetBrains Mono',monospace;font-size:.92rem;margin:8px 0;padding:8px 10px;background:rgba(0,0,0,.25);border-radius:6px;border-left:2px solid var(--accent3);color:var(--accent3);}
+.fb-explanation{margin-top:8px;padding:8px 10px;background:rgba(108,143,255,.08);border:1px solid var(--accent);border-radius:6px;font-size:.8rem;color:var(--text);}
+.fb-validation{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
+.fb-val-item{font-size:.75rem;color:var(--accent3);}
+.fb-rule{margin-top:8px;padding:8px 10px;background:rgba(245,158,11,.08);border:1px solid var(--warn);border-radius:6px;font-size:.8rem;color:var(--warn);}
+.quiz-next-btn{padding:12px;border-radius:var(--radius-sm);border:none;background:var(--accent);color:#000;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;display:none;}
+.quiz-next-btn.show{display:block;}
+.quiz-next-btn:hover{filter:brightness(1.12);}
+.regents-sim-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;display:none;}
+.regents-sim-wrap.show{display:block;}
+.regents-sim-title{font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+
+/* Precipitate forming flash message */
+.ppt-flash{
+  position:absolute;left:50%;transform:translateX(-50%);
+  background:rgba(255,126,179,.92);color:#000;font-size:.78rem;font-weight:700;
+  padding:5px 14px;border-radius:20px;white-space:nowrap;
+  opacity:0;transition:opacity .3s;pointer-events:none;
+  top:8px;z-index:10;
+}
+.sim-wrap{position:relative;display:block;}
+
+/* Misc */
+.divider{height:1px;background:var(--border);margin:4px 0;}
+.no-rxn-badge{
+  text-align:center;padding:18px 20px;
+  background:var(--bg);border-radius:var(--radius-sm);
+  border:1px dashed rgba(200,255,62,.22);
+  display:flex;flex-direction:column;gap:6px;
+}
+.no-rxn-title{font-size:1rem;font-weight:700;color:var(--text);}
+.no-rxn-body{font-size:.82rem;color:var(--muted);line-height:1.55;max-width:36em;margin:0 auto;}
+.no-rxn-write{font-size:.85rem;color:var(--accent);font-weight:700;margin-top:2px;}
+
+/* ── Step 8 summary panel ── */
+.s8-summary{
+  border-radius:var(--radius);
+  background: linear-gradient(135deg, #0d1f3c 0%, #0a1628 60%, #0d0a1f 100%);
+  border: 1.5px solid rgba(99,179,255,.35);
+  box-shadow: 0 0 32px rgba(99,179,255,.12), inset 0 0 40px rgba(0,0,0,.3);
+  padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.s8-header{
+  display:flex; align-items:center; gap:10px;
+  padding-bottom:12px;
+  border-bottom: 1px solid rgba(99,179,255,.2);
+}
+.s8-trophy{font-size:1.8rem; line-height:1; flex-shrink:0;}
+.s8-title{font-size:1.1rem; font-weight:900; color:#7ec8ff;
+  text-shadow: 0 0 20px rgba(99,179,255,.6); letter-spacing:-.2px;}
+.s8-subtitle{font-size:.78rem; color:#5fa3d9; margin-top:1px;}
+.s8-facts{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.s8-fact{
+  padding:10px 13px; border-radius:var(--radius-sm);
+  background: rgba(99,179,255,.07);
+  border: 1px solid rgba(99,179,255,.18);
+}
+.s8-fact-label{font-size:.65rem; font-weight:800; letter-spacing:.8px;
+  text-transform:uppercase; color:#5fa3d9; margin-bottom:3px;}
+.s8-fact-value{font-size:.88rem; font-weight:700; color:#b8dcff;
+  font-family:'JetBrains Mono',monospace;}
+.s8-equations{display:flex; flex-direction:column; gap:6px;}
+.s8-eq-label{font-size:.65rem; font-weight:800; letter-spacing:.8px;
+  text-transform:uppercase; color:#5fa3d9; margin-bottom:2px;}
+.s8-net{border-left-color: #7ec8ff !important; box-shadow: 0 0 12px rgba(99,179,255,.15);}
+.s8-try-btn{
+  margin-top:4px; padding:11px 18px; border-radius:var(--radius-sm);
+  border: none; font-size:.9rem; font-weight:700; cursor:pointer; width:100%;
+  background: linear-gradient(90deg, #1565c0, #1976d2);
+  color: #b8dcff; letter-spacing:.3px;
+  box-shadow: 0 0 20px rgba(25,118,210,.4);
+  transition: all .2s;
+}
+.s8-try-btn:hover{filter:brightness(1.15); box-shadow:0 0 30px rgba(25,118,210,.6);}
+
+/* Step 6 hint label for the select-2 tile grid */
+.s6-hint{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px;}
+sup{font-size:.7em;}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:7px 20px;border-top:1px solid var(--border);font-size:.7rem;color:var(--muted);letter-spacing:.4px;background:var(--header-b);transition:background .4s,border-color .3s;}
+footer span{opacity:.6;}
+
+/* ================================================================
+   WHY? BUTTON & POPUP SYSTEM
+================================================================ */
+
+/* The tiny inline "Why?" button */
+.why-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 1.5px solid var(--accent);
+  background: rgba(200,255,62,.1);
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1;
+}
+.why-btn:hover {
+  background: rgba(200,255,62,.2);
+  box-shadow: 0 0 12px rgba(200,255,62,.3);
+  transform: translateY(-1px);
+}
+.why-btn:active { transform: translateY(0); }
+.why-btn .why-icon { font-size: .8rem; }
+
+/* Inline collapsible why-panel (appears right below the element) */
+.why-panel {
+  display: none;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg,rgba(200,255,62,.07),rgba(200,255,62,.02));
+  border: 1.5px solid rgba(200,255,62,.25);
+  font-size: .82rem;
+  line-height: 1.6;
+  color: var(--text);
+  position: relative;
+  animation: whySlideIn .22s ease;
+}
+.why-panel.open { display: block; }
+@keyframes whySlideIn {
+  from { opacity:0; transform:translateY(-6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.why-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.why-panel-title {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.why-panel-close {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(108,143,255,.2);
+  color: var(--accent);
+  font-size: .75rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.why-panel-close:hover { background: rgba(108,143,255,.4); }
+.why-panel p { margin-bottom: 5px; }
+.why-panel p:last-child { margin-bottom: 0; }
+.why-highlight {
+  display: inline-block;
+  background: rgba(108,143,255,.18);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: 'Courier New', monospace;
+  font-size: .85em;
+  color: var(--accent3);
+}
+.why-rule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: rgba(255,179,71,.12);
+  border: 1px solid rgba(255,179,71,.3);
+  color: var(--warn);
+  font-size: .78rem;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* Step title row — flex to fit Why? button */
+.step-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+/* ================================================================
+   TABLE F PANEL — slide-in side panel
+================================================================ */
+.tablef-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+  backdrop-filter:blur(3px);
+}
+.tablef-overlay.open{opacity:1;pointer-events:auto;}
+
+.tablef-panel{
+  position:fixed;top:0;right:0;bottom:0;width:360px;max-width:94vw;
+  background:var(--panel);border-left:1px solid var(--border);
+  z-index:901;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  box-shadow:-8px 0 40px rgba(0,0,0,.5);
+}
+.tablef-panel.open{transform:translateX(0);}
+
+.tablef-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,var(--header-a),var(--header-b));
+  flex-shrink:0;
+}
+.tablef-title{
+  font-size:.95rem;font-weight:700;letter-spacing:-.2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.tablef-subtitle{font-size:.7rem;color:var(--muted);margin-top:1px;}
+.tablef-close{
+  background:transparent;border:1.5px solid var(--border);color:var(--muted);
+  width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;
+}
+.tablef-close:hover{border-color:var(--accent2);color:var(--accent2);}
+
+.tablef-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+
+/* Applied rule banner — shows after a reaction */
+.tablef-applied{
+  display:none;padding:10px 12px;border-radius:10px;font-size:.8rem;line-height:1.5;
+  background:linear-gradient(135deg,rgba(200,255,62,.1),rgba(200,255,62,.04));
+  border:1.5px solid var(--accent);color:var(--text);
+  animation:tfSlideIn .25s ease;
+}
+.tablef-applied.show{display:block;}
+.tablef-applied-label{font-size:.66rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+@keyframes tfSlideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+
+/* Section headers inside panel */
+.tablef-section-label{
+  font-size:.63rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--muted);padding:4px 0 2px;border-bottom:1px solid var(--border);margin-top:4px;
+}
+
+/* Rule cards */
+.tablef-rule-card{
+  border-radius:10px;padding:12px 14px;border:1.5px solid var(--border);
+  background:var(--card);transition:border-color .2s,background .2s,box-shadow .2s;
+  position:relative;
+}
+.tablef-rule-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--rc-bar,var(--border));border-radius:2px 0 0 2px;
+}
+/* category bar colors */
+.tablef-rule-card.always-soluble{--rc-bar:var(--accent3);}
+.tablef-rule-card.soluble-exc{--rc-bar:var(--warn);}
+.tablef-rule-card.insol-exc{--rc-bar:var(--accent2);}
+
+.tablef-rule-card.highlighted{
+  border-color:var(--accent) !important;
+  background:linear-gradient(135deg,rgba(200,255,62,.1),rgba(200,255,62,.03));
+  box-shadow:0 0 0 1px rgba(200,255,62,.2),0 4px 16px rgba(200,255,62,.1);
+}
+.tablef-rule-card.highlighted::before{background:var(--accent);}
+
+.rc-ion{font-size:.86rem;font-weight:700;color:var(--text);margin-bottom:5px;}
+.rc-rule{font-size:.8rem;color:var(--text);opacity:.88;line-height:1.5;margin-bottom:2px;}
+.rc-exc{
+  display:block;margin-top:8px;font-size:.78rem;font-weight:700;
+  padding:6px 10px;border-radius:7px;line-height:1.5;
+  border-left:3px solid currentColor;
+}
+.tablef-rule-card.always-soluble .rc-exc{background:rgba(0,229,255,.13);color:var(--accent3);}
+.tablef-rule-card.soluble-exc    .rc-exc{background:rgba(255,190,11,.15);color:var(--warn);}
+.tablef-rule-card.insol-exc      .rc-exc{background:rgba(0,229,255,.13);color:var(--accent3);}
+
+/* The Table F button in the header */
+.tablef-trigger-btn{
+  display:flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:20px;
+  border:1.5px solid var(--accent);
+  background:rgba(200,255,62,.1);
+  color:var(--accent);font-size:.75rem;font-weight:700;cursor:pointer;
+  transition:all .2s;white-space:nowrap;letter-spacing:.2px;
+}
+.tablef-trigger-btn:hover{background:rgba(200,255,62,.22);box-shadow:0 0 12px rgba(200,255,62,.3);}
+.tablef-trigger-btn .tf-badge{
+  background:var(--accent2);color:#fff;font-size:.6rem;font-weight:800;
+  padding:1px 5px;border-radius:8px;display:none;
+}
+.tablef-trigger-btn .tf-badge.show{display:inline-block;}
+
+
+/* ── FOCUSED RULE CARD (sidebar, during reaction) ────────────────── */
+.focused-rule-card{
+  border-radius:10px;border:1.5px solid;padding:11px 13px;
+  transition:border-color .3s,background .3s;
+}
+.frc-header{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:6px;margin-bottom:6px;flex-wrap:wrap;
+}
+.frc-label{
+  font-size:.63rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--warn);
+}
+.frc-ion-group{
+  font-size:.7rem;font-weight:700;color:var(--text);
+  background:rgba(255,255,255,.06);border-radius:6px;
+  padding:2px 7px;white-space:nowrap;
+}
+.frc-rule{
+  font-size:.8rem;color:var(--muted);line-height:1.5;margin-bottom:8px;
+}
+.frc-verdict{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;
+  padding:7px 10px;border-radius:7px;background:rgba(0,0,0,.2);
+  line-height:1.4;
+}
+.frc-showall-btn{
+  width:100%;margin-top:8px;padding:5px 0;
+  background:transparent;border:1px dashed var(--border);
+  border-radius:7px;color:var(--muted);font-size:.72rem;cursor:pointer;
+  transition:all .2s;
+}
+.frc-showall-btn:hover{border-color:var(--accent);color:var(--accent);}
+.frc-full-list{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+
+
+/* ── 3-step reasoning cue inside focused rule card ─────────────── */
+.frc-steps{
+  list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:5px;
+}
+.frc-steps li{
+  display:flex;align-items:baseline;gap:7px;font-size:.79rem;line-height:1.45;
+}
+.frc-step-n{
+  flex-shrink:0;width:18px;height:18px;border-radius:50%;
+  background:var(--border);color:var(--text);
+  font-size:.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.frc-steps li:nth-child(1) .frc-step-n{background:rgba(200,255,62,.18);color:var(--accent);}
+.frc-steps li:nth-child(2) .frc-step-n{background:rgba(0,229,255,.18);color:var(--accent3);}
+.frc-steps li:nth-child(3) .frc-step-n{background:rgba(255,77,109,.18);color:var(--accent2);}
+.frc-step-text{color:var(--muted);}
+.frc-step-text strong{color:var(--text);}
+.frc-step-text em{color:var(--text);font-style:normal;}
+
+
+/* ================================================================
+   TABLE F CENTER MODAL  — opens automatically at Step 3
+================================================================ */
+.tfm-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:950;
+  opacity:0;pointer-events:none;transition:opacity .22s;
+  backdrop-filter:blur(4px);
+}
+.tfm-overlay.open{opacity:1;pointer-events:auto;}
+
+.tfm-modal{
+  position:fixed;
+  top:50%;left:50%;transform:translate(-50%,-60%);
+  width:min(680px,94vw);max-height:82vh;
+  background:var(--panel);border:1.5px solid var(--border);
+  border-radius:16px;z-index:951;
+  display:flex;flex-direction:column;
+  box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(200,255,62,.07);
+  opacity:0;pointer-events:none;
+  transition:opacity .22s,transform .25s cubic-bezier(.34,1.2,.64,1);
+}
+.tfm-modal.open{
+  opacity:1;pointer-events:auto;
+  transform:translate(-50%,-50%);
+}
+
+/* minimised state: collapses to a slim banner at top of centre panel */
+.tfm-modal.minimised{
+  top:72px;left:50%;
+  transform:translate(-50%,0) !important;
+  width:min(420px,90vw);max-height:none;
+  border-radius:30px;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+  opacity:1;pointer-events:auto;
+}
+.tfm-modal.minimised .tfm-body{display:none;}
+
+/* header */
+.tfm-header{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px 12px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,var(--header-a),var(--header-b));
+  border-radius:14px 14px 0 0;
+  flex-shrink:0;
+}
+.tfm-modal.minimised .tfm-header{border-radius:30px;border-bottom:none;}
+.tfm-icon{font-size:1.15rem;flex-shrink:0;}
+.tfm-title-block{flex:1;min-width:0;}
+.tfm-title{
+  font-size:.92rem;font-weight:800;letter-spacing:-.2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.tfm-subtitle{font-size:.68rem;color:var(--muted);margin-top:1px;}
+.tfm-modal.minimised .tfm-subtitle{display:none;}
+
+/* header action buttons */
+.tfm-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.tfm-action-btn{
+  background:transparent;border:1.5px solid var(--border);
+  color:var(--muted);font-size:.75rem;font-weight:700;
+  padding:4px 10px;border-radius:14px;cursor:pointer;
+  white-space:nowrap;transition:all .18s;
+  display:flex;align-items:center;gap:4px;
+}
+.tfm-action-btn:hover{border-color:var(--accent);color:var(--accent);}
+.tfm-close-btn{
+  background:transparent;border:1.5px solid var(--border);
+  color:var(--muted);width:28px;height:28px;border-radius:50%;
+  cursor:pointer;font-size:.8rem;display:flex;align-items:center;
+  justify-content:center;transition:all .18s;
+}
+.tfm-close-btn:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* body — scrollable rule cards (single column for full exception readability) */
+.tfm-body{
+  flex:1;overflow-y:auto;padding:16px;
+  display:grid;grid-template-columns:1fr;gap:8px;
+  align-content:start;
+}
+.tfm-body .tablef-section-label{
+  grid-column:1/-1;font-size:.63rem;font-weight:700;
+  letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--muted);padding:6px 0 2px;
+  border-bottom:1px solid var(--border);
+}
+/* first section label needs no top margin */
+.tfm-body .tablef-section-label:first-child{padding-top:0;}
+
+/* all cards span full width */
+.tfm-body .tablef-rule-card{grid-column:1/-1;}
+
+/* highlighted card — stronger glow in the modal */
+.tfm-body .tablef-rule-card.highlighted{
+  border-color:var(--accent) !important;
+  background:linear-gradient(135deg,rgba(200,255,62,.13),rgba(200,255,62,.04));
+  box-shadow:0 0 0 1px rgba(200,255,62,.25),0 6px 24px rgba(200,255,62,.12);
+}
+
+/* "Consult Table F" inline prompt inside step 3 */
+.step3-tablef-prompt{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:10px;margin-bottom:14px;
+  background:linear-gradient(135deg,rgba(200,255,62,.1),rgba(200,255,62,.04));
+  border:1.5px solid rgba(200,255,62,.35);
+  font-size:.82rem;color:var(--text);
+}
+.step3-tablef-prompt .s3tp-icon{font-size:1.1rem;flex-shrink:0;}
+.step3-tablef-prompt .s3tp-text{flex:1;line-height:1.4;}
+.step3-tablef-prompt .s3tp-btn{
+  flex-shrink:0;padding:5px 12px;border-radius:14px;
+  border:1.5px solid var(--accent);background:rgba(200,255,62,.15);
+  color:var(--accent);font-size:.75rem;font-weight:700;cursor:pointer;
+  white-space:nowrap;transition:all .18s;
+}
+.step3-tablef-prompt .s3tp-btn:hover{background:rgba(200,255,62,.28);}
+
+@media(max-width:560px){
+  .tfm-body{grid-template-columns:1fr;}
+}
+
+
+/* ── STEP 3 PREDICTION WIDGETS ─────────────────────────────────── */
+.s3-predict-wrap{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.s3-product-card{
+  border:1.5px solid var(--border);border-radius:10px;
+  padding:12px 14px;background:var(--card);
+  transition:border-color .2s;
+}
+.s3-product-card.answered-correct{border-color:var(--accent3);}
+.s3-product-card.answered-wrong  {border-color:var(--accent2);}
+
+.s3-product-formula{
+  font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;
+  color:var(--text);margin-bottom:8px;
+}
+.s3-product-prompt{font-size:.8rem;color:var(--muted);margin-bottom:8px;}
+
+.s3-predict-btns{display:flex;gap:8px;}
+.s3-predict-btn{
+  flex:1;padding:7px 10px;border-radius:8px;font-size:.8rem;font-weight:700;
+  border:1.5px solid var(--border);background:transparent;
+  color:var(--text);cursor:pointer;transition:all .18s;
+}
+.s3-predict-btn:hover:not(:disabled){
+  border-color:var(--accent);color:var(--accent);
+  background:rgba(200,255,62,.08);
+}
+.s3-predict-btn.chosen-correct{
+  border-color:var(--accent3);background:rgba(0,229,255,.12);color:var(--accent3);
+}
+.s3-predict-btn.chosen-wrong{
+  border-color:var(--accent2);background:rgba(255,77,109,.12);color:var(--accent2);
+}
+.s3-predict-btn.reveal-correct{
+  border-color:var(--accent3);background:rgba(0,229,255,.07);color:var(--accent3);
+}
+.s3-predict-btn:disabled{cursor:default;opacity:.55;}
+
+.s3-feedback{
+  margin-top:8px;padding:8px 10px;border-radius:7px;
+  font-size:.79rem;line-height:1.5;display:none;
+}
+.s3-feedback.show{display:block;}
+.s3-feedback.ok{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.25);color:var(--accent3);}
+.s3-feedback.err{background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.25);color:var(--accent2);}
+
+/* summary block shown after both predictions answered */
+.s3-summary{
+  margin-top:12px;padding:10px 14px;border-radius:9px;
+  border:1.5px solid var(--border);background:var(--bg);
+  font-size:.82rem;line-height:1.5;display:none;
+}
+.s3-summary.show{display:block;}
+
+/* ── TABLE F HOW-TO GUIDE ─────────────────────────────────────── */
+.tfm-guide{
+  grid-column:1/-1;
+  background:rgba(200,255,62,.06);border:1.5px solid rgba(200,255,62,.2);
+  border-radius:10px;padding:11px 14px;margin-bottom:4px;
+}
+.tfm-guide-title{
+  font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:7px;
+}
+.tfm-guide-steps{
+  list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px;
+}
+.tfm-guide-steps li{
+  display:flex;align-items:baseline;gap:7px;font-size:.78rem;color:var(--text);
+}
+.tfm-guide-step-n{
+  flex-shrink:0;width:17px;height:17px;border-radius:50%;
+  font-size:.62rem;font-weight:800;display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.tfm-guide-steps li:nth-child(1) .tfm-guide-step-n{background:rgba(200,255,62,.2);color:var(--accent);}
+.tfm-guide-steps li:nth-child(2) .tfm-guide-step-n{background:rgba(0,229,255,.2);color:var(--accent3);}
+.tfm-guide-steps li:nth-child(3) .tfm-guide-step-n{background:rgba(255,77,109,.2);color:var(--accent2);}
+
+</style>
+</head>
+<body id="appBody">
+
+<header>
+  <div>
+    <h1 style="display:flex;align-items:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 36" width="26" height="26" style="display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0" aria-hidden="true">
+  <!-- flask body -->
+  <path d="M11 18 L5 30 Q4 33 7 33 L25 33 Q28 33 27 30 L21 18 L21 10 L11 10 Z"
+        fill="none" stroke="url(#fg)" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- neck -->
+  <line x1="11" y1="10" x2="21" y2="10" stroke="url(#fg)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- liquid fill -->
+  <path d="M8.5 27 Q10 24 16 24.5 Q22 25 23.5 27 L25.5 31 Q26.5 33 25 33 L7 33 Q5.5 33 6.5 31 Z"
+        fill="rgba(0,229,255,0.28)" stroke="none"/>
+  <!-- bubble 1 -->
+  <circle cx="14" cy="20" r="1.1" fill="rgba(0,229,255,0.7)"/>
+  <!-- bubble 2 -->
+  <circle cx="18" cy="16" r="0.8" fill="rgba(200,255,62,0.7)"/>
+  <!-- bubble 3 -->
+  <circle cx="13" cy="13" r="0.6" fill="rgba(0,229,255,0.5)"/>
+  <defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8ff3e"/>
+      <stop offset="50%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#ff4d6d"/>
+    </linearGradient>
+  </defs>
+</svg>Precipitation Reaction Lab</h1>
+    <div class="subtitle">NYS Regents Chemistry • Solubility Rules &amp; Net Ionic Equations</div>
+    <div class="attribution">Mineola High School — Dr. David Sacrestano</div>
+  </div>
+  <div class="header-controls">
+    <div class="mode-toggle-wrap">
+      <span class="mode-toggle-label active" id="labelStudent" onclick="setTeacherMode(false)">Student</span>
+      <span class="mode-toggle-divider">|</span>
+      <span class="mode-toggle-label" id="labelTeacher" onclick="setTeacherMode(true)">Teacher</span>
+    </div>
+    <div class="teacher-badge">TEACHER MODE</div>
+    <div class="regents-badge">REGENTS PRACTICE</div>
+    <button class="tablef-trigger-btn" id="tableFBtn" onclick="openTableF()">Table F <span class="tf-badge" id="tfBadge">●</span></button>
+    <div class="app-mode-btns">
+      <button class="app-mode-btn active" id="btnGuided"  onclick="setAppMode('guided')">Guided Lab</button>
+      <button class="app-mode-btn"        id="btnMistake" onclick="setAppMode('mistake')">Find the Mistake</button>
+      <button class="app-mode-btn"        id="btnRegents" onclick="setAppMode('regents')">Regents Practice</button>
+    </div>
+  </div>
+</header>
+
+<main id="mainGrid">
+  <!-- LEFT PANEL -->
+  <aside class="panel" id="leftPanel">
+    <div class="card">
+      <div class="card-title">Select Reactants</div>
+      <div style="margin-bottom:8px">
+        <label style="font-size:.78rem;color:var(--muted)">Solution A</label>
+        <select id="compA" onchange="onCompoundChange()"></select>
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="font-size:.78rem;color:var(--muted)">Solution B</label>
+        <select id="compB" onchange="onCompoundChange()"></select>
+      </div>
+      <button class="btn btn-primary" onclick="startReaction()">Mix Solutions</button>
+    </div>
+    <div class="card">
+      <div class="card-title">Ions in Solution</div>
+      <div id="ionPreviewA" style="margin-bottom:10px"></div>
+      <div id="ionPreviewB"></div>
+    </div>
+    <div class="teacher-jump-panel">
+      <div class="teacher-jump-title"> Jump to Step</div>
+      <div class="teacher-jump-grid" id="jumpGrid"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"> Solubility Rules</div>
+      <div class="solubility-table" id="solubilityTable"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="randomReaction()">Random Reaction</button>
+    <button class="btn btn-secondary" onclick="resetLab()">↺ Reset Lab</button>
+  </aside>
+
+  <!-- CENTER PANEL -->
+  <section class="panel" id="centerPanel">
+    <div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">Step 0 / 8</div>
+    </div>
+    <div id="stepsContainer"></div>
+    <div id="regentsPanel" style="display:none"></div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <aside class="panel" id="rightPanel">
+    <div class="card-title">Particle Simulation</div>
+    <div class="sim-wrap">
+      <canvas id="simCanvas" height="300"></canvas>
+      <div class="ppt-flash" id="simFlash"></div>
+    </div>
+    <div class="canvas-legend" id="simLegend"></div>
+    <div class="card" style="margin-top:4px">
+      <div class="card-title">Simulation Status</div>
+      <div id="simStatus" style="font-size:.82rem;color:var(--muted)">Select compounds and mix to start.</div>
+    </div>
+  </aside>
+</main>
+
+
+
+<script>
+/* ================================================================
+   §1  COMPOUND DATA
+================================================================ */
+const COMPOUNDS = {
+  'AgNO3':  {name:'Silver nitrate',       formula:'AgNO<sub>3</sub>',               cation:'Ag',  anion:'NO3', ions:[{id:'Ag', symbol:'Ag⁺',  charge:+1,count:1,color:'var(--color-Ag)' },{id:'NO3',symbol:'NO₃⁻',charge:-1,count:1,color:'var(--color-NO3)'}]},
+  'NaCl':   {name:'Sodium chloride',      formula:'NaCl',                           cation:'Na',  anion:'Cl',  ions:[{id:'Na', symbol:'Na⁺',  charge:+1,count:1,color:'var(--color-Na)' },{id:'Cl', symbol:'Cl⁻', charge:-1,count:1,color:'var(--color-Cl)' }]},
+  'BaCl2':  {name:'Barium chloride',      formula:'BaCl<sub>2</sub>',               cation:'Ba',  anion:'Cl',  ions:[{id:'Ba', symbol:'Ba²⁺', charge:+2,count:1,color:'var(--color-Ba)' },{id:'Cl', symbol:'Cl⁻', charge:-1,count:2,color:'var(--color-Cl)' }]},
+  'Na2SO4': {name:'Sodium sulfate',       formula:'Na<sub>2</sub>SO<sub>4</sub>',   cation:'Na',  anion:'SO4', ions:[{id:'Na', symbol:'Na⁺',  charge:+1,count:2,color:'var(--color-Na)' },{id:'SO4',symbol:'SO₄²⁻',charge:-2,count:1,color:'var(--color-SO4)'}]},
+  'CaCl2':  {name:'Calcium chloride',     formula:'CaCl<sub>2</sub>',               cation:'Ca',  anion:'Cl',  ions:[{id:'Ca', symbol:'Ca²⁺', charge:+2,count:1,color:'var(--color-Ca)' },{id:'Cl', symbol:'Cl⁻', charge:-1,count:2,color:'var(--color-Cl)' }]},
+  'Na2CO3': {name:'Sodium carbonate',     formula:'Na<sub>2</sub>CO<sub>3</sub>',   cation:'Na',  anion:'CO3', ions:[{id:'Na', symbol:'Na⁺',  charge:+1,count:2,color:'var(--color-Na)' },{id:'CO3',symbol:'CO₃²⁻',charge:-2,count:1,color:'var(--color-CO3)'}]},
+  'CuSO4':  {name:'Copper(II) sulfate',   formula:'CuSO<sub>4</sub>',               cation:'Cu',  anion:'SO4', ions:[{id:'Cu', symbol:'Cu²⁺', charge:+2,count:1,color:'var(--color-Cu)' },{id:'SO4',symbol:'SO₄²⁻',charge:-2,count:1,color:'var(--color-SO4)'}]},
+  'KOH':    {name:'Potassium hydroxide',  formula:'KOH',                            cation:'K',   anion:'OH',  ions:[{id:'K',  symbol:'K⁺',   charge:+1,count:1,color:'var(--color-K)'  },{id:'OH', symbol:'OH⁻', charge:-1,count:1,color:'var(--color-OH)' }]},
+  'PbNO32': {name:'Lead(II) nitrate',     formula:'Pb(NO<sub>3</sub>)<sub>2</sub>', cation:'Pb',  anion:'NO3', ions:[{id:'Pb', symbol:'Pb²⁺', charge:+2,count:1,color:'var(--color-Pb)' },{id:'NO3',symbol:'NO₃⁻',charge:-1,count:2,color:'var(--color-NO3)'}]},
+  'NH4Cl':  {name:'Ammonium chloride',    formula:'NH<sub>4</sub>Cl',               cation:'NH4', anion:'Cl',  ions:[{id:'NH4',symbol:'NH₄⁺', charge:+1,count:1,color:'var(--color-NH4)'},{id:'Cl', symbol:'Cl⁻', charge:-1,count:1,color:'var(--color-Cl)' }]},
+  'Na3PO4': {name:'Sodium phosphate',     formula:'Na<sub>3</sub>PO<sub>4</sub>',   cation:'Na',  anion:'PO4', ions:[{id:'Na', symbol:'Na⁺',  charge:+1,count:3,color:'var(--color-Na)' },{id:'PO4',symbol:'PO₄³⁻',charge:-3,count:1,color:'var(--color-PO4)'}]},
+  'FeCl3':  {name:'Iron(III) chloride',   formula:'FeCl<sub>3</sub>',               cation:'Fe3', anion:'Cl',  ions:[{id:'Fe3',symbol:'Fe³⁺', charge:+3,count:1,color:'var(--color-Fe3)'},{id:'Cl', symbol:'Cl⁻', charge:-1,count:3,color:'var(--color-Cl)' }]},
+  'MgNO32': {name:'Magnesium nitrate',    formula:'Mg(NO<sub>3</sub>)<sub>2</sub>', cation:'Mg',  anion:'NO3', ions:[{id:'Mg', symbol:'Mg²⁺', charge:+2,count:1,color:'var(--color-Mg)' },{id:'NO3',symbol:'NO₃⁻',charge:-1,count:2,color:'var(--color-NO3)'}]},
+  'ZnSO4':  {name:'Zinc sulfate',         formula:'ZnSO<sub>4</sub>',               cation:'Zn',  anion:'SO4', ions:[{id:'Zn', symbol:'Zn²⁺', charge:+2,count:1,color:'var(--color-Zn)' },{id:'SO4',symbol:'SO₄²⁻',charge:-2,count:1,color:'var(--color-SO4)'}]},
+  'K2CO3':  {name:'Potassium carbonate',  formula:'K<sub>2</sub>CO<sub>3</sub>',    cation:'K',   anion:'CO3', ions:[{id:'K',  symbol:'K⁺',   charge:+1,count:2,color:'var(--color-K)'  },{id:'CO3',symbol:'CO₃²⁻',charge:-2,count:1,color:'var(--color-CO3)'}]},
+  'AlCl3':  {name:'Aluminum chloride',    formula:'AlCl<sub>3</sub>',               cation:'Al',  anion:'Cl',  ions:[{id:'Al', symbol:'Al³⁺', charge:+3,count:1,color:'#94a3b8'         },{id:'Cl', symbol:'Cl⁻', charge:-1,count:3,color:'var(--color-Cl)' }]},
+  'CoCl2':  {name:'Cobalt(II) chloride',  formula:'CoCl<sub>2</sub>',               cation:'Co',  anion:'Cl',  ions:[{id:'Co', symbol:'Co²⁺', charge:+2,count:1,color:'var(--color-Co)'},{id:'Cl',  symbol:'Cl⁻', charge:-1,count:2,color:'var(--color-Cl)' }]},
+};
+
+
+/* ================================================================
+   §2  ION DATA
+================================================================ */
+const ION_DATA = {
+  'Ag': {symbol:'Ag⁺',   charge:+1, color:'var(--color-Ag)' },
+  'NO3':{symbol:'NO₃⁻',  charge:-1, color:'var(--color-NO3)'},
+  'Na': {symbol:'Na⁺',   charge:+1, color:'var(--color-Na)' },
+  'Cl': {symbol:'Cl⁻',   charge:-1, color:'var(--color-Cl)' },
+  'Ba': {symbol:'Ba²⁺',  charge:+2, color:'var(--color-Ba)' },
+  'SO4':{symbol:'SO₄²⁻', charge:-2, color:'var(--color-SO4)'},
+  'Ca': {symbol:'Ca²⁺',  charge:+2, color:'var(--color-Ca)' },
+  'CO3':{symbol:'CO₃²⁻', charge:-2, color:'var(--color-CO3)'},
+  'Cu': {symbol:'Cu²⁺',  charge:+2, color:'var(--color-Cu)' },
+  'K':  {symbol:'K⁺',    charge:+1, color:'var(--color-K)'  },
+  'OH': {symbol:'OH⁻',   charge:-1, color:'var(--color-OH)' },
+  'Pb': {symbol:'Pb²⁺',  charge:+2, color:'var(--color-Pb)' },
+  'NH4':{symbol:'NH₄⁺',  charge:+1, color:'var(--color-NH4)'},
+  'PO4':{symbol:'PO₄³⁻', charge:-3, color:'var(--color-PO4)'},
+  'Fe3':{symbol:'Fe³⁺',  charge:+3, color:'var(--color-Fe3)'},
+  'Mg': {symbol:'Mg²⁺',  charge:+2, color:'var(--color-Mg)' },
+  'Zn': {symbol:'Zn²⁺',  charge:+2, color:'var(--color-Zn)' },
+  'Co': {symbol:'Co²⁺',  charge:+2, color:'var(--color-Co)' },
+  'Al': {symbol:'Al³⁺',  charge:+3, color:'#94a3b8'          },
+};
+
+
+/* ================================================================
+   §3  SOLUBILITY RULES — NYS Reference Table F
+================================================================ */
+const ALWAYS_SOLUBLE_CATIONS = ['Na','K','Li','Rb','Cs','NH4'];
+
+const SOLUBILITY_RULES = [
+  {
+    id:'nitrate',
+    tableF:'Nitrates (NO₃⁻)',
+    rule:'All nitrates are soluble.',
+    exceptions:'None',
+    test:(c,a)=> a==='NO3' ? true : null,
+  },
+  {
+    id:'group1',
+    tableF:'Group 1 ions & NH₄⁺',
+    rule:'All compounds containing Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, or NH₄⁺ are soluble.',
+    exceptions:'None',
+    test:(c,a)=> ALWAYS_SOLUBLE_CATIONS.includes(c) ? true : null,
+  },
+  {
+    id:'chloride',
+    tableF:'Chlorides / Halides (Cl⁻, Br⁻, I⁻)',
+    rule:'Chlorides (bromides, iodides) are soluble except with Ag⁺, Pb²⁺, and Hg₂²⁺.',
+    exceptions:'Ag⁺, Pb²⁺, Hg₂²⁺',
+    test:(c,a)=>{
+      if(a!=='Cl') return null;
+      return ['Ag','Pb','Hg2'].includes(c) ? false : true;
+    },
+  },
+  {
+    id:'sulfate',
+    tableF:'Sulfates (SO₄²⁻)',
+    rule:'Sulfates are soluble except with Ba²⁺, Sr²⁺, Pb²⁺, and Ca²⁺.',
+    exceptions:'Ba²⁺, Sr²⁺, Pb²⁺, Ca²⁺',
+    test:(c,a)=>{
+      if(a!=='SO4') return null;
+      return ['Ba','Sr','Pb','Ca'].includes(c) ? false : true;
+    },
+  },
+  {
+    id:'hydroxide',
+    tableF:'Hydroxides (OH⁻)',
+    rule:'Hydroxides are insoluble except with Group 1 ions, NH₄⁺, Ba²⁺, Sr²⁺, and Ca²⁺.',
+    exceptions:'Soluble: Li⁺, Na⁺, K⁺, NH₄⁺, Ba²⁺, Sr²⁺, Ca²⁺',
+    test:(c,a)=>{
+      if(a!=='OH') return null;
+      return [...ALWAYS_SOLUBLE_CATIONS,'Ba','Sr','Ca'].includes(c) ? true : false;
+    },
+  },
+  {
+    id:'carbonate',
+    tableF:'Carbonates (CO₃²⁻)',
+    rule:'Carbonates are insoluble except with Group 1 ions and NH₄⁺.',
+    exceptions:'Soluble: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, NH₄⁺',
+    test:(c,a)=>{
+      if(a!=='CO3') return null;
+      return ALWAYS_SOLUBLE_CATIONS.includes(c) ? true : false;
+    },
+  },
+  {
+    id:'phosphate',
+    tableF:'Phosphates (PO₄³⁻)',
+    rule:'Phosphates are insoluble except with Group 1 ions and NH₄⁺.',
+    exceptions:'Soluble: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, NH₄⁺',
+    test:(c,a)=>{
+      if(a!=='PO4') return null;
+      return ALWAYS_SOLUBLE_CATIONS.includes(c) ? true : false;
+    },
+  },
+  {
+    id:'default',
+    tableF:'General',
+    rule:'No specific Table F rule — soluble by default.',
+    exceptions:'N/A',
+    test:()=> true,
+  },
+];
+
+
+/* ================================================================
+   §4  FIND-THE-MISTAKE SCENARIOS
+   Scenarios with isCorrect:true show fully correct student work;
+   "No mistake made" is always the last option and always the answer.
+================================================================ */
+const MISTAKE_SCENARIOS = [
+  // ── ERROR scenarios ──────────────────────────────────────────
+  {
+    title:'AgNO₃(aq) + NaCl(aq)',
+    work:`Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → <span class="error-highlight">Ag⁺ + Cl⁻</span> + Na⁺ + NO₃⁻`,
+    errorDesc:'The student split AgCl(s) into ions. Precipitates must remain as intact solids — they do NOT dissociate in the ionic equation.',
+    options:['The reactants were not split into ions','The precipitate AgCl(s) was incorrectly split into ions','The wrong spectator ions were cancelled','No mistake made'],
+    correct:1, netIonic:'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)', isCorrect:false,
+  },
+  {
+    title:'BaCl₂(aq) + Na₂SO₄(aq)',
+    work:`<span class="error-highlight">BaCl₂ + Na₂SO₄</span> → BaSO₄(s) + 2 NaCl(aq)`,
+    errorDesc:'The student did not split the aqueous reactants into their ions. All (aq) ionic compounds must be written as separated ions in the complete ionic equation.',
+    options:['BaCl₂ and Na₂SO₄ were not split into ions','BaSO₄ was incorrectly labeled (aq)','Na⁺ and Cl⁻ are not spectator ions','No mistake made'],
+    correct:0, netIonic:'Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)', isCorrect:false,
+  },
+  {
+    title:'Pb(NO₃)₂(aq) + 2 NaCl(aq)',
+    work:`Pb²⁺ + 2NO₃⁻ + 2Na⁺ + 2Cl⁻ → PbCl₂(s) + 2Na⁺ + NO₃⁻<br>Net ionic: <span class="error-highlight">Pb²⁺ + NO₃⁻ → PbCl₂(s)</span>`,
+    errorDesc:'NO₃⁻ is a spectator ion — it should be cancelled from both sides, not kept as a reactant. The reacting ion is Cl⁻, and the coefficient 2 is required: Pb²⁺ + 2Cl⁻ → PbCl₂(s).',
+    options:['PbCl₂ should be labeled (aq)','Na⁺ is not a spectator ion','NO₃⁻ was incorrectly kept instead of cancelled — Cl⁻ is the reacting ion','No mistake made'],
+    correct:2, netIonic:'Pb²⁺(aq) + 2 Cl⁻(aq) → PbCl₂(s)', isCorrect:false,
+  },
+  {
+    title:'CuSO₄(aq) + NaCl(aq)',
+    work:`Cu²⁺ + SO₄²⁻ + Na⁺ + Cl⁻ → <span class="error-highlight">CuCl₂(s)</span> + Na₂SO₄(aq)<br>Net ionic: Cu²⁺ + 2Cl⁻ → CuCl₂(s)`,
+    errorDesc:'CuCl₂ is soluble — Cu²⁺ is not an exception to the chloride rule (only Ag⁺, Pb²⁺, and Hg₂²⁺ are exceptions). No precipitate forms; this reaction produces No Reaction (NR).',
+    options:['The ionic equation is missing ions','CuCl₂ is actually soluble — no precipitate forms here (NR)','Na⁺ and SO₄²⁻ are not spectator ions','No mistake made'],
+    correct:1, netIonic:'No reaction — all products are soluble.', isCorrect:false,
+  },
+  {
+    title:'FeCl₃(aq) + NaOH(aq)',
+    work:`Fe³⁺ + 3Cl⁻ + 3Na⁺ + 3OH⁻ → <span class="error-highlight">Fe(OH)₂(s)</span> + 3Na⁺ + 3Cl⁻<br>Net ionic: Fe³⁺ + 2OH⁻ → Fe(OH)₂(s)`,
+    errorDesc:'The formula Fe(OH)₂ is wrong — Fe³⁺ has a +3 charge, so three OH⁻ ions are needed to balance: Fe(OH)₃. The coefficient in the net ionic equation must also be 3, not 2.',
+    options:['Fe(OH)₃ was incorrectly written as Fe(OH)₂ — the charges don\'t balance','Na⁺ and Cl⁻ are not spectator ions','Fe³⁺ doesn\'t form a precipitate with OH⁻','No mistake made'],
+    correct:0, netIonic:'Fe³⁺(aq) + 3 OH⁻(aq) → Fe(OH)₃(s)', isCorrect:false,
+  },
+  // ── CORRECT work scenarios (answer = "No mistake made") ──────
+  {
+    title:'AgNO₃(aq) + NaCl(aq) — Student B',
+    work:`Ag⁺(aq) + NO₃⁻(aq) + Na⁺(aq) + Cl⁻(aq) → AgCl(s) + Na⁺(aq) + NO₃⁻(aq)<br>
+Spectator ions: Na⁺, NO₃⁻<br>
+Net ionic: Ag⁺(aq) + Cl⁻(aq) → AgCl(s)`,
+    errorDesc:'This work is completely correct! The reactants are properly dissociated into ions, AgCl(s) is correctly kept intact as an insoluble precipitate, Na⁺ and NO₃⁻ are correctly identified as spectator ions, and the net ionic equation is charge-balanced.',
+    options:['AgCl(s) should be split into Ag⁺ and Cl⁻','Na⁺ is not a spectator ion here','The net ionic equation is missing a coefficient','No mistake made'],
+    correct:3, netIonic:'Ag⁺(aq) + Cl⁻(aq) → AgCl(s)', isCorrect:true,
+  },
+  {
+    title:'BaCl₂(aq) + Na₂SO₄(aq) — Student B',
+    work:`Ba²⁺(aq) + 2Cl⁻(aq) + 2Na⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) + 2Na⁺(aq) + 2Cl⁻(aq)<br>
+Spectator ions: Na⁺, Cl⁻<br>
+Net ionic: Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)`,
+    errorDesc:'This work is fully correct! Both reactants are properly dissociated, BaSO₄(s) is correctly identified as insoluble (Ba²⁺ is an exception to the sulfate solubility rule), Na⁺ and Cl⁻ are correctly identified as spectators, and the net ionic equation is balanced.',
+    options:['BaSO₄ should be labeled (aq), not (s)','Na⁺ is a reacting ion, not a spectator','The complete ionic equation is missing ions','No mistake made'],
+    correct:3, netIonic:'Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)', isCorrect:true,
+  },
+];
+
+
+/* ================================================================
+   §5  CHEMISTRY ENGINE
+================================================================ */
+
+function gcd(a,b){ return b===0 ? a : gcd(b, a%b); }
+function lcm(a,b){ return (a*b)/gcd(a,b); }
+function numToSub(n){
+  const m=['₀','₁','₂','₃','₄','₅','₆','₇','₈','₉'];
+  return String(n).split('').map(d=>m[+d]).join('');
+}
+
+// Polyatomic ions that need parentheses when their subscript > 1
+const POLYATOMIC_ANIONS  = new Set(['NO3','SO4','CO3','OH','PO4']);
+const POLYATOMIC_CATIONS = new Set(['NH4']);
+
+function balancedFormula(catId, anId){
+  const cc = Math.abs(ION_DATA[catId].charge);
+  const ac = Math.abs(ION_DATA[anId].charge);
+  const l  = lcm(cc, ac);
+  const catN = l/cc, anN = l/ac;
+  // Strip charge superscripts only (keep element subscripts like ₄ in NH₄)
+  // Pattern: remove the charge sign (⁺/⁻) and any digits immediately before it (oxidation state)
+  const stripCharge = sym => sym.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]/, '');
+  const catSym = stripCharge(ION_DATA[catId].symbol);
+  const anSym  = stripCharge(ION_DATA[anId].symbol);
+  // Wrap polyatomic ions in parentheses when count > 1
+  const catPart = catN > 1
+    ? (POLYATOMIC_CATIONS.has(catId) ? '(' + catSym + ')' + numToSub(catN) : catSym + numToSub(catN))
+    : catSym;
+  const anPart  = anN  > 1
+    ? (POLYATOMIC_ANIONS.has(anId)   ? '(' + anSym  + ')' + numToSub(anN)  : anSym  + numToSub(anN))
+    : anSym;
+  return catPart + anPart;
+}
+
+function applySolubilityRules(catId, anId){
+  for(const rule of SOLUBILITY_RULES){
+    const r = rule.test(catId, anId);
+    if(r !== null) return { soluble:r, ruleId:rule.id, ruleDesc:rule.rule };
+  }
+  return { soluble:true, ruleId:'default', ruleDesc:'Soluble by default.' };
+}
+
+function getIonCoefficients(catId, anId){
+  const cc = Math.abs(ION_DATA[catId].charge);
+  const ac = Math.abs(ION_DATA[anId].charge);
+  const l  = lcm(cc,ac);
+  return { catN: l/cc, anN: l/ac };
+}
+
+/**
+ * getBalancedCoefficients(cA, cB)
+ * Returns { xA, xB, k1, k2 } — the stoichiometric coefficients for
+ * xA·compA + xB·compB → k1·Product1 + k2·Product2
+ * where Product1 = cation(A)+anion(B) and Product2 = cation(B)+anion(A).
+ */
+function getBalancedCoefficients(cA, cB){
+  const nAcat = cA.ions.find(i=>i.id===cA.cation).count;
+  const nAan  = cA.ions.find(i=>i.id===cA.anion ).count;
+  const nBcat = cB.ions.find(i=>i.id===cB.cation).count;
+  const nBan  = cB.ions.find(i=>i.id===cB.anion ).count;
+  const cA_ch = Math.abs(ION_DATA[cA.cation].charge);
+  const aA_ch = Math.abs(ION_DATA[cA.anion ].charge);
+  const cB_ch = Math.abs(ION_DATA[cB.cation].charge);
+  const aB_ch = Math.abs(ION_DATA[cB.anion ].charge);
+  // ions per formula unit of each product (from balancedFormula logic)
+  const l1 = lcm(cA_ch, aB_ch);
+  const p1_catN = l1/cA_ch, p1_anN = l1/aB_ch;
+  const l2 = lcm(cB_ch, aA_ch);
+  const p2_catN = l2/cB_ch, p2_anN = l2/aA_ch;
+  // xA/xB = (nBan * p1_catN) / (nAcat * p1_anN)
+  const num = nBan * p1_catN;
+  const den = nAcat * p1_anN;
+  const g   = gcd(num, den);
+  const xA = num/g, xB = den/g;
+  const k1 = xA * nAcat / p1_catN;
+  const k2 = xA * nAan  / p2_anN;
+  return { xA, xB, k1, k2, p1_catN, p1_anN, p2_catN, p2_anN };
+}
+
+/**
+ * buildIonTerms — builds the complete ionic equation terms with
+ * fully balanced stoichiometric coefficients throughout.
+ */
+function buildIonTerms(cA, cB, p1, p2, s1, s2){
+  const { xA, xB, k1, k2, p1_catN, p1_anN, p2_catN, p2_anN } =
+    getBalancedCoefficients(cA, cB);
+
+  const terms = [];
+  const co = n => n > 1 ? n+' ' : '';
+
+  // LEFT side: xA formula units of cA, then xB of cB
+  cA.ions.forEach(ion => {
+    const total = xA * ion.count;
+    terms.push({side:'left', text:`${co(total)}${ion.symbol}`,
+                id:ion.id, spectator:false, issolid:false, count:total});
+  });
+  cB.ions.forEach(ion => {
+    const total = xB * ion.count;
+    terms.push({side:'left', text:`${co(total)}${ion.symbol}`,
+                id:ion.id, spectator:false, issolid:false, count:total});
+  });
+
+  // RIGHT side: k1 formula units of Product1, k2 of Product2
+  const addProduct = (prod, sol, k, catN, anN) => {
+    const formula = balancedFormula(prod.cat, prod.an);
+    if(!sol.soluble){
+      terms.push({side:'right', text:`${co(k)}${formula}(s)`,
+                  id:`solid_${formula}`, spectator:false, issolid:true, count:k});
+    } else {
+      const totalCat = k * catN;
+      const totalAn  = k * anN;
+      terms.push({side:'right', text:`${co(totalCat)}${ION_DATA[prod.cat].symbol}`,
+                  id:prod.cat, spectator:false, issolid:false, count:totalCat});
+      terms.push({side:'right', text:`${co(totalAn)}${ION_DATA[prod.an].symbol}`,
+                  id:prod.an,  spectator:false, issolid:false, count:totalAn});
+    }
+  };
+  addProduct(p1, s1, k1, p1_catN, p1_anN);
+  addProduct(p2, s2, k2, p2_catN, p2_anN);
+
+  // Mark spectators: ions that appear on both sides with same id
+  const leftIds  = new Set(terms.filter(t=>t.side==='left'  && !t.issolid).map(t=>t.id));
+  const rightIds = new Set(terms.filter(t=>t.side==='right' && !t.issolid).map(t=>t.id));
+  terms.forEach(t => { if(leftIds.has(t.id) && rightIds.has(t.id)) t.spectator = true; });
+  return terms;
+}
+
+function validateReaction(R){
+  if(!R.hasReaction) return {valid:true, errors:[]};
+  const errors = [];
+  if(!R.netLeft.length || !R.netRight.length){
+    errors.push('Net ionic equation has empty side.');
+    return {valid:false, errors};
+  }
+  const parseCharge = text => {
+    const match = text.match(/^(\d+)\s+/);
+    const coeff = match ? parseInt(match[1]) : 1;
+    return coeff;
+  };
+  let leftCharge = 0, rightCharge = 0;
+  R.netLeft.forEach(t => {
+    if(t.issolid) return;
+    const coeff = parseCharge(t.text);
+    const ionCharge = ION_DATA[t.id]?.charge ?? 0;
+    leftCharge += coeff * ionCharge;
+  });
+  R.netRight.forEach(t => {
+    if(t.issolid) return;
+    const coeff = parseCharge(t.text);
+    const ionCharge = ION_DATA[t.id]?.charge ?? 0;
+    rightCharge += coeff * ionCharge;
+  });
+  if(leftCharge !== rightCharge){
+    errors.push(`Charge imbalance: left=${leftCharge}, right=${rightCharge}`);
+  }
+  const hasSolid = R.netRight.some(t => t.issolid);
+  if(!hasSolid) errors.push('No solid product in net ionic equation.');
+  [...R.netLeft, ...R.netRight].filter(t=>!t.issolid).forEach(t => {
+    if(!ION_DATA[t.id]) errors.push(`Unknown ion id: ${t.id}`);
+  });
+  return { valid: errors.length === 0, errors };
+}
+
+function netIonicString(R){
+  if(!R.hasReaction) return 'No reaction';
+  return R.netLeft.map(t=>t.text).join(' + ')
+    + ' → '
+    + R.netRight.map(t=>t.text).join(' + ');
+}
+
+function runReaction(keyA, keyB){
+  const cA = COMPOUNDS[keyA], cB = COMPOUNDS[keyB];
+  const p1 = { cat: cA.cation, an: cB.anion };
+  const p2 = { cat: cB.cation, an: cA.anion };
+  const s1 = applySolubilityRules(p1.cat, p1.an);
+  const s2 = applySolubilityRules(p2.cat, p2.an);
+  const hasReaction = !s1.soluble || !s2.soluble;
+
+  if(!hasReaction){
+    return {hasReaction, compA:cA, compB:cB, product1:p1, product2:p2,
+            sol1:s1, sol2:s2, valid:true, validationErrors:[]};
+  }
+
+  const precipitates = [{p:p1,s:s1},{p:p2,s:s2}]
+    .filter(({s})=>!s.soluble)
+    .map(({p,s})=>({cat:p.cat, an:p.an, formula:balancedFormula(p.cat,p.an), solubility:s}));
+
+  const ionTerms       = buildIonTerms(cA, cB, p1, p2, s1, s2);
+  const spectatorIds   = [...new Set(ionTerms.filter(t=>t.spectator).map(t=>t.id))];
+  const spectatorSymbols = spectatorIds.map(id => ION_DATA[id]?.symbol ?? id);
+  const netLeft        = ionTerms.filter(t=>t.side==='left'  && !t.spectator);
+  const netRight       = ionTerms.filter(t=>t.side==='right' && !t.spectator);
+
+  const sc = s => s.soluble ? 'aq' : 'ppt';
+  const sl = s => s.soluble ? '(aq)' : '(s)';
+  // Compute balanced coefficients for the molecular equation
+  const { xA:mxA, xB:mxB, k1:mk1, k2:mk2 } = getBalancedCoefficients(cA, cB);
+  const co = n => n > 1 ? n+' ' : '';
+  const molEq =
+    `<span class="aq">${co(mxA)}${cA.formula}(aq)</span> + <span class="aq">${co(mxB)}${cB.formula}(aq)</span> → `
+    + `<span class="${sc(s1)}">${co(mk1)}${balancedFormula(p1.cat,p1.an)}${sl(s1)}</span> + `
+    + `<span class="${sc(s2)}">${co(mk2)}${balancedFormula(p2.cat,p2.an)}${sl(s2)}</span>`;
+
+  const R = {hasReaction, compA:cA, compB:cB, product1:p1, product2:p2,
+             sol1:s1, sol2:s2, precipitates, ionTerms, spectatorIds,
+             spectatorSymbols, netLeft, netRight, molEq};
+
+  const {valid, errors} = validateReaction(R);
+  R.valid = valid;
+  R.validationErrors = errors;
+  if(!valid) console.warn('[Chemistry Engine] Validation failed:', errors, 'for', keyA, '+', keyB);
+  return R;
+}
+
+function generateMCOptions(cA, cB){
+  const p1 = balancedFormula(cA.cation, cB.anion);
+  const p2 = balancedFormula(cB.cation, cA.anion);
+  const correct = `${p1} + ${p2}`;
+  // Treat reversed order as equivalent (A+B same as B+A chemically)
+  const correctReversed = `${p2} + ${p1}`;
+
+  // Build candidate distractors
+  const candidates = [
+    `${balancedFormula(cA.cation,cA.anion)} + ${balancedFormula(cB.cation,cB.anion)}`, // no swap
+    `${balancedFormula(cB.cation,cA.anion)} + ${balancedFormula(cA.cation,cB.anion)}`, // reversed (may equal correct)
+    'No reaction occurs',
+  ];
+
+  // Deduplicate: skip anything that matches correct OR its reverse, or a prior distractor
+  const seen = new Set([correct, correctReversed]);
+  const unique = [];
+  for(const c of candidates){
+    // Also check reversed form of each candidate against seen set
+    const parts = c.split(' + ');
+    const rev = parts.length === 2 ? `${parts[1]} + ${parts[0]}` : c;
+    if(!seen.has(c) && !seen.has(rev)){
+      seen.add(c); seen.add(rev);
+      unique.push(c);
+    }
+  }
+  const all = [correct, ...unique];
+  // Shuffle
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
+  return {options:all, correct};
+}
+
+
+/* ================================================================
+   §6  APPLICATION STATE
+================================================================ */
+const State = {
+  teacherMode: false,
+  appMode:     'guided',
+  keyA:        'AgNO3',
+  keyB:        'NaCl',
+  reaction:    null,
+  currentStep: 0,
+  mcAnswered:  false,
+  mistakeIndex:    0,
+  mistakeAnswered: false,
+  regents: { score:0, total:0, streak:0, currentQ:null, answered:false },
+};
+
+
+/* ================================================================
+   §6b  WHY? EXPLANATION ENGINE
+   Generates student-friendly chemistry explanations for each step.
+================================================================ */
+
+/**
+ * buildWhyExplanation(stepId, R)
+ * Returns an HTML string with a student-friendly "Why?" explanation.
+ * stepId matches the step number or a named context.
+ */
+function buildWhyExplanation(stepId, R, extra){
+  switch(stepId){
+
+    case 1: // Dissociation
+      return `<p>Ionic compounds like <span class="why-highlight">${R.compA.name}</span> and <span class="why-highlight">${R.compB.name}</span> are made of positive and negative ions held together by attraction. When you dissolve them in water, the water molecules pull those ions apart — this is called <strong>dissociation</strong>.</p>
+      <p>Think of it like a crowded dance floor: each ion gets pulled away by water molecules and moves around freely in solution.</p>
+      <span class="why-rule-chip">All soluble ionic compounds dissociate when dissolved</span>`;
+
+    case 2: // Double displacement
+      return `<p>In a <strong>double displacement reaction</strong>, the cations (positive ions) swap partners with the anions (negative ions) — like a square dance where everyone switches partners.</p>
+      <p>The cation from compound A pairs with the anion from compound B, and vice versa. The question is: do any of those new pairs form a solid that drops out of solution?</p>
+      <span class="why-rule-chip">Always: Cation A + Anion B → Product 1, Cation B + Anion A → Product 2</span>`;
+
+    case 3: { // Solubility rules
+      if(!R.hasReaction){
+        return `<p>After looking up both products in <strong>Reference Table F</strong>, both turn out to be soluble — they stay dissolved and broken up into ions. When every product is soluble, no visible change occurs and we write <strong>No Reaction (NR)</strong>.</p>
+        <span class="why-rule-chip">No precipitate = No Reaction</span>`;
+      }
+      const ppt = R.precipitates[0];
+      const ruleObj = SOLUBILITY_RULES.find(r=>r.id===ppt.solubility.ruleId) ?? SOLUBILITY_RULES.at(-1);
+      const catSym = ION_DATA[ppt.cat]?.symbol ?? ppt.cat;
+      const anSym  = ION_DATA[ppt.an]?.symbol  ?? ppt.an;
+      return `<p><strong>Reference Table F</strong> lists which ion combinations are soluble and which are insoluble. When a cation and anion pair is insoluble, they can't stay dissolved — they clump together and fall out as a <strong>solid precipitate</strong>.</p>
+      <p>Here, <span class="why-highlight">${catSym}</span> and <span class="why-highlight">${anSym}</span> are covered by the <strong>${ruleObj.tableF}</strong> rule: <em>${ruleObj.rule}</em></p>
+      ${ruleObj.exceptions && !['None','N/A'].includes(ruleObj.exceptions) ? `<p style="color:var(--warn)">Exceptions to watch for: ${ruleObj.exceptions}</p>` : ''}
+      <span class="why-rule-chip">Table F: ${ruleObj.tableF} rule applies</span>`;
+    }
+
+    case 4: // Molecular equation
+      return `<p>The <strong>molecular equation</strong> shows complete chemical formulas — it looks like what you'd write in a regular chemical equation. It tells you what compounds react and what compounds form, but it hides the fact that ionic compounds are actually broken into ions in solution.</p>
+      <p>The <strong>(aq)</strong> label means dissolved in water (aqueous). The <strong>(s)</strong> label means a solid precipitate that settled out.</p>
+      <span class="why-rule-chip">Molecular equation = "formula-level" view</span>`;
+
+    case 5: { // Complete ionic equation
+      const pptList = R.precipitates.map(p=>p.formula+'(s)').join(', ');
+      return `<p>The <strong>complete ionic equation</strong> is the more honest picture: every aqueous compound gets split into its individual ions, showing what's <em>actually</em> floating around in solution.</p>
+      <p>There's one critical exception: <strong>precipitates stay intact</strong>. Once <span class="why-highlight">${pptList}</span> forms as a solid, its ions are locked together and are NOT written separately.</p>
+      <span class="why-rule-chip">Rule: (aq) → split into ions | (s) → keep as formula</span>`;
+    }
+
+    case 6: { // Spectator ions
+      const specs = R.spectatorSymbols.join(', ') || 'none in this reaction';
+      return `<p><strong>Spectator ions</strong> are like audience members watching a reaction happen — they're there, but they don't actually do anything. They start dissolved and end dissolved, completely unchanged.</p>
+      <p>In this reaction, <span class="why-highlight">${specs}</span> are spectators: they appear on both sides of the equation with identical charges and amounts, so they cancel out.</p>
+      <p>We cross them out because they add clutter without adding chemical meaning.</p>
+      <span class="why-rule-chip">Spectators: same ion on both sides → cancel out</span>`;
+    }
+
+    case 7: { // Net ionic equation
+      const netStr = netIonicString(R);
+      const ppt = R.precipitates[0];
+      return `<p>The <strong>net ionic equation</strong> is the most powerful form — it strips away all the spectators and shows <em>only the chemistry that actually happens</em>: the ions that come together to form the precipitate.</p>
+      <p>This equation tells the real story: specific ions collide, attract each other more than they attract water, and form an insoluble compound <span class="why-highlight">${ppt.formula}(s)</span> that drops out of solution.</p>
+      <p><strong>Charge balance check:</strong> count the charges on the left side — they must equal the charges on the right. Since the solid precipitate is electrically neutral, all charge must balance going in.</p>
+      <span class="why-rule-chip">Net ionic = the only equation that matters chemically</span>`;
+    }
+
+    case 8: // Summary
+      return `<p>You've now written the reaction in three increasingly detailed ways:</p>
+      <p>1️⃣ <strong>Molecular</strong> — shows compound formulas (what you start with and end with)</p>
+      <p>2️⃣ <strong>Complete ionic</strong> — shows all ions in solution (the full picture)</p>
+      <p>3️⃣ <strong>Net ionic</strong> — shows only the reacting ions (the core chemistry)</p>
+      <p>The net ionic equation is especially powerful because the <em>same</em> net ionic equation applies to any reaction that forms that same precipitate — regardless of what counterions were present!</p>
+      <span class="why-rule-chip">Same net ionic equation = same core chemistry</span>`;
+
+    case 'soluble_product': {
+      if(!extra) return '<p>This product remains dissolved in water.</p>';
+      const ruleObj = SOLUBILITY_RULES.find(r=>r.id===extra.ruleId) ?? SOLUBILITY_RULES.at(-1);
+      return `<p>The product <span class="why-highlight">${extra.formula}</span> is <strong>soluble</strong> — it stays dissolved and broken up into ions in solution.</p>
+      <p>Reference Table F tells us why: <strong>${ruleObj.tableF}</strong> — ${ruleObj.rule}</p>
+      <p>Since it stays dissolved, it doesn't contribute to a visible precipitate. Its ions remain free-floating in the solution.</p>
+      <span class="why-rule-chip">Table F: ${ruleObj.tableF}</span>`;
+    }
+
+    case 'insoluble_product': {
+      if(!extra) return '<p>This product is insoluble and forms a precipitate.</p>';
+      const ruleObj = SOLUBILITY_RULES.find(r=>r.id===extra.ruleId) ?? SOLUBILITY_RULES.at(-1);
+      return `<p>The product <span class="why-highlight">${extra.formula}</span> is <strong>insoluble</strong> — the attractive forces between its ions are stronger than the pull of water molecules, so they clump together into a solid and settle out.</p>
+      <p>Reference Table F explains: <strong>${ruleObj.tableF}</strong> — ${ruleObj.rule}</p>
+      ${extra.cation && ['Ag','Pb','Ba','Ca'].includes(extra.cation) ? `<p>Notice that <span class="why-highlight">${ION_DATA[extra.cation]?.symbol ?? extra.cation}</span> is specifically listed as an <strong>exception</strong> to solubility in this ion group.</p>` : ''}
+      <span class="why-rule-chip">⬇️ Insoluble → precipitate forms → write as (s)</span>`;
+    }
+
+    case 'regents_answer': {
+      if(!extra) return '<p>See the explanation above for details.</p>';
+      return `<p>${extra.explanation}</p>
+      <p><strong>Key concept:</strong> ${extra.ruleHint}</p>
+      ${extra.validCharge ? '<p>✔ The net ionic equation is <strong>charge-balanced</strong>: the total charge on the left equals the total charge on the right.</p>' : ''}
+      ${extra.validAtoms ? '<p>✔ The equation is <strong>atom-balanced</strong>: the same number of each element appears on both sides.</p>' : ''}
+      <span class="why-rule-chip">Always verify: charge balance + atom balance + solid product labeled (s)</span>`;
+    }
+
+    default:
+      return `<p>This step is a core part of writing precipitation reaction equations. Each step builds on the previous one to reveal more detail about what's actually happening at the ion level.</p>`;
+  }
+}
+
+/**
+ * makeWhyBtn(stepId, R, extra)
+ * Creates a "Why?" button element that toggles an inline explanation panel.
+ * Returns a DOM element.
+ */
+function makeWhyBtn(stepId, R, extra){
+  const wrap = document.createElement('span');
+  wrap.style.cssText = 'display:inline-block;width:100%;margin-top:8px;';
+
+  const btn = document.createElement('button');
+  btn.className = 'why-btn';
+  btn.innerHTML = 'Why?';
+  btn.setAttribute('aria-expanded','false');
+
+  const panel = document.createElement('div');
+  panel.className = 'why-panel';
+  panel.innerHTML = `
+    <div class="why-panel-header">
+      <span class="why-panel-title"> Chemistry Reasoning</span>
+      <button class="why-panel-close" onclick="this.closest('.why-panel').classList.remove('open');this.closest('.why-panel').previousElementSibling.setAttribute('aria-expanded','false');">✕</button>
+    </div>
+    ${buildWhyExplanation(stepId, R, extra)}`;
+
+  btn.onclick = () => {
+    const isOpen = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+    btn.innerHTML = isOpen
+      ? 'Hide'
+      : 'Why?';
+    if(isOpen) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+
+  wrap.appendChild(btn);
+  wrap.appendChild(panel);
+  return wrap;
+}
+
+
+/* ================================================================
+   §7  LEFT PANEL UI
+================================================================ */
+function populateDropdowns(){
+  const keys = Object.keys(COMPOUNDS);
+  ['compA','compB'].forEach((id,i)=>{
+    const sel = document.getElementById(id);
+    sel.innerHTML = keys.map(k=>`<option value="${k}">${k} — ${COMPOUNDS[k].name}</option>`).join('');
+    sel.value = i===0 ? 'AgNO3' : 'NaCl';
+  });
+}
+
+function onCompoundChange(){
+  State.keyA = document.getElementById('compA').value;
+  State.keyB = document.getElementById('compB').value;
+  renderIonPreview('ionPreviewA', State.keyA);
+  renderIonPreview('ionPreviewB', State.keyB);
+  renderSolubilityRulesSidebar();
+}
+
+function renderIonPreview(elId, key){
+  const C = COMPOUNDS[key];
+  const chips = C.ions.map(ion=>{
+    const col = cssVar(`--color-${ion.id}`);
+    return `<span class="ion-chip" style="border-color:${col}40;background:${col}18;color:${col}">
+      ${ion.count>1?ion.count:''}${ion.symbol}</span>`;
+  }).join('');
+  document.getElementById(elId).innerHTML =
+    `<div style="font-size:.78rem;color:var(--muted);margin-bottom:4px">${C.formula}(aq) →</div>
+     <div class="ion-list">${chips}</div>`;
+}
+
+/**
+ * buildFocusedRuleCard(prod, sol) — returns HTML for a single focused
+ * rule card showing only the rule relevant to this product.
+ * Used inside the sidebar when a reaction is active.
+ */
+function buildFocusedRuleCard(prod, sol){
+  const formula  = balancedFormula(prod.cat, prod.an);
+  const ro       = SOLUBILITY_RULES.find(r => r.id === sol.ruleId) ?? SOLUBILITY_RULES.at(-1);
+  const soluble  = sol.soluble;
+  const catSym   = ION_DATA[prod.cat]?.symbol ?? prod.cat; // e.g. "Ag⁺"
+  const anSym    = ION_DATA[prod.an]?.symbol  ?? prod.an;  // e.g. "Cl⁻"
+
+  // ── Step-cue labels (3-step logic guide) ────────────────────────────
+  // Step 1: anion identified, Step 2: rule stated, Step 3: exception check
+  const stepCues = {
+    nitrate:{
+      s1:`Anion is NO₃⁻ (nitrate).`,
+      s2:`Table F: <em>All nitrates are soluble.</em>`,
+      s3:`No exceptions — rule always applies.`,
+    },
+    group1:{
+      s1:`Cation is ${catSym} (Group 1 or NH₄⁺).`,
+      s2:`Table F: <em>All Group 1 and NH₄⁺ compounds are soluble.</em>`,
+      s3:`No exceptions — rule always applies.`,
+    },
+    chloride: soluble ? {
+      s1:`Anion is Cl⁻ (chloride).`,
+      s2:`Table F: <em>Chlorides are soluble, except with Ag⁺, Pb²⁺, Hg₂²⁺.</em>`,
+      s3:`${catSym} is <strong>not</strong> an exception — stays dissolved.`,
+    } : {
+      s1:`Anion is Cl⁻ (chloride).`,
+      s2:`Table F: <em>Chlorides are soluble, except with Ag⁺, Pb²⁺, Hg₂²⁺.</em>`,
+      s3:`${catSym} <strong>is</strong> an exception — ${formula} is insoluble.`,
+    },
+    sulfate: soluble ? {
+      s1:`Anion is SO₄²⁻ (sulfate).`,
+      s2:`Table F: <em>Sulfates are soluble, except with Ba²⁺, Sr²⁺, Pb²⁺, Ca²⁺.</em>`,
+      s3:`${catSym} is <strong>not</strong> an exception — stays dissolved.`,
+    } : {
+      s1:`Anion is SO₄²⁻ (sulfate).`,
+      s2:`Table F: <em>Sulfates are soluble, except with Ba²⁺, Sr²⁺, Pb²⁺, Ca²⁺.</em>`,
+      s3:`${catSym} <strong>is</strong> an exception — ${formula} is insoluble.`,
+    },
+    hydroxide: soluble ? {
+      s1:`Anion is OH⁻ (hydroxide).`,
+      s2:`Table F: <em>Hydroxides are insoluble, except with Group 1, NH₄⁺, Ba²⁺, Sr²⁺, Ca²⁺.</em>`,
+      s3:`${catSym} <strong>is</strong> an exception — stays dissolved.`,
+    } : {
+      s1:`Anion is OH⁻ (hydroxide).`,
+      s2:`Table F: <em>Hydroxides are insoluble, except with Group 1, NH₄⁺, Ba²⁺, Sr²⁺, Ca²⁺.</em>`,
+      s3:`${catSym} is <strong>not</strong> an exception — ${formula} is insoluble.`,
+    },
+    carbonate: soluble ? {
+      s1:`Anion is CO₃²⁻ (carbonate).`,
+      s2:`Table F: <em>Carbonates are insoluble, except with Group 1 ions and NH₄⁺.</em>`,
+      s3:`${catSym} <strong>is</strong> an exception — stays dissolved.`,
+    } : {
+      s1:`Anion is CO₃²⁻ (carbonate).`,
+      s2:`Table F: <em>Carbonates are insoluble, except with Group 1 ions and NH₄⁺.</em>`,
+      s3:`${catSym} is <strong>not</strong> an exception — ${formula} is insoluble.`,
+    },
+    phosphate: soluble ? {
+      s1:`Anion is PO₄³⁻ (phosphate).`,
+      s2:`Table F: <em>Phosphates are insoluble, except with Group 1 ions and NH₄⁺.</em>`,
+      s3:`${catSym} <strong>is</strong> an exception — stays dissolved.`,
+    } : {
+      s1:`Anion is PO₄³⁻ (phosphate).`,
+      s2:`Table F: <em>Phosphates are insoluble, except with Group 1 ions and NH₄⁺.</em>`,
+      s3:`${catSym} is <strong>not</strong> an exception — ${formula} is insoluble.`,
+    },
+    default:{
+      s1:`Anion: ${anSym}.`,
+      s2:`Table F: <em>No specific rule for this ion group.</em>`,
+      s3:`Soluble by default.`,
+    },
+  };
+  const cue = stepCues[sol.ruleId] ?? stepCues.default;
+
+  const verdictText = soluble
+    ? `${formula} → <strong style="color:var(--accent3)">Soluble</strong> → stays dissolved (aq)`
+    : `${formula} → <strong style="color:var(--accent2)">Insoluble</strong> → precipitate forms ↓`;
+  const borderColor = soluble ? 'var(--accent3)' : 'var(--accent2)';
+  const bg          = soluble ? 'rgba(0,229,255,.06)' : 'rgba(255,77,109,.06)';
+
+  return `<div class="focused-rule-card" style="border-color:${borderColor};background:${bg};">
+    <div class="frc-header">
+      <span class="frc-label">Table F Rule Applied</span>
+      <span class="frc-ion-group">${ro.tableF}</span>
+    </div>
+    <ol class="frc-steps">
+      <li><span class="frc-step-n">1</span><span class="frc-step-text">${cue.s1}</span></li>
+      <li><span class="frc-step-n">2</span><span class="frc-step-text">${cue.s2}</span></li>
+      <li><span class="frc-step-n">3</span><span class="frc-step-text">${cue.s3}</span></li>
+    </ol>
+    <div class="frc-verdict">${verdictText}</div>
+  </div>`;
+}
+
+function renderSolubilityRulesSidebar(highlightId=null){
+  const el = document.getElementById('solubilityTable');
+  const R  = State.reaction;
+
+  // ── REACTION ACTIVE: show only the focused rule card(s) ─────────────
+  if(R){
+    const {product1,product2,sol1,sol2,hasReaction} = R;
+    // Always show both products, focused on their specific rules
+    const card1 = buildFocusedRuleCard(product1, sol1);
+    const card2 = buildFocusedRuleCard(product2, sol2);
+    el.innerHTML = `
+      <div class="frc-wrap">
+        ${card1}
+        <div style="height:8px"></div>
+        ${card2}
+        <button class="frc-showall-btn" onclick="toggleTableFFullList(this)">
+          Show full Table F ▾
+        </button>
+        <div class="frc-full-list" style="display:none">
+          ${SOLUBILITY_RULES.filter(r=>r.id!=='default').map(r=>`
+            <div class="sol-rule ${r.id===highlightId?'highlight':''}">
+              <span class="sol-ion">${r.tableF}</span>
+              <span class="sol-text">${r.rule}</span>
+            </div>`).join('')}
+          <div class="sol-rule" style="border-left-color:var(--muted);opacity:.5;font-size:.75rem;margin-top:4px">
+            All other compounds: soluble by default
+          </div>
+        </div>
+      </div>`;
+  } else {
+    // ── NO REACTION: show the collapsible full Table F list ────────────
+    const wasOpen = el.dataset.open !== 'false';
+    const rows = SOLUBILITY_RULES.filter(r=>r.id!=='default').map(r=>`
+      <div class="sol-rule">
+        <span class="sol-ion">${r.tableF}</span>
+        <span class="sol-text">${r.rule}</span>
+      </div>`).join('');
+    el.innerHTML = `
+      <button class="table-f-toggle" onclick="toggleTableF(this)" aria-expanded="${wasOpen}">
+        <span>Reference Table F – Solubility Guidelines</span>
+        <span class="toggle-arrow">${wasOpen?'▲':'▼'}</span>
+      </button>
+      <div class="table-f-body" style="display:${wasOpen?'block':'none'}">
+        ${rows}
+        <div class="sol-rule" style="border-left-color:var(--muted);opacity:.6;font-size:.75rem;margin-top:4px">
+          All other compounds: soluble by default
+        </div>
+      </div>`;
+  }
+
+  // Sync Table F panel badge/highlight
+  updateTableFHighlight(highlightId, R);
+}
+
+function toggleTableFFullList(btn){
+  const list = btn.nextElementSibling;
+  const open = list.style.display === 'none';
+  list.style.display = open ? 'block' : 'none';
+  btn.textContent = open ? 'Hide full Table F ▴' : 'Show full Table F ▾';
+}
+
+function toggleTableF(btn){
+  const body = btn.nextElementSibling;
+  const open = body.style.display==='none';
+  body.style.display = open ? 'block' : 'none';
+  btn.querySelector('.toggle-arrow').textContent = open ? '▲' : '▼';
+  btn.setAttribute('aria-expanded', open);
+  btn.closest('.solubility-table').dataset.open = open;
+}
+
+function renderJumpGrid(){
+  const R = State.reaction;
+  const labels = ['Ions','Predict','Solubility','Mol. Eq.','Ionic Eq.','Spectators','Net Ionic','Summary'];
+  document.getElementById('jumpGrid').innerHTML = labels.map((lbl,i)=>{
+    const step=i+1, enabled=!!R&&(R.hasReaction||step<=5);
+    return `<button class="jump-btn ${State.currentStep===step?'active':''}"
+      onclick="teacherJumpTo(${step})" ${enabled?'':'disabled'}>
+      <div>${step}</div><div style="font-size:.65rem">${lbl}</div></button>`;
+  }).join('');
+}
+
+
+/* ================================================================
+   §8  GUIDED LAB STEPS
+================================================================ */
+function startReaction(){
+  if(State.keyA===State.keyB){ alert('Please select two different compounds.'); return; }
+  State.reaction = runReaction(State.keyA, State.keyB);
+  State.currentStep = 1;
+  State.mcAnswered  = false;
+  State.tableFShownForStep3 = false; // reset so Table F auto-opens for new reaction
+  State.step3Predictions = {};       // reset solubility predictions for new reaction
+  State.step3LastHighlight = null;
+  State.step6Answered = false;  // reset spectator ion selection for new reaction
+  closeTFModal(); // close any open Table F from previous reaction
+  if(State.teacherMode){ State.mcAnswered=true; State.currentStep=State.reaction.hasReaction?8:5; }
+  renderAllSteps();
+  renderJumpGrid();
+  startSimulation();
+}
+
+function teacherJumpTo(step){
+  if(!State.teacherMode||!State.reaction) return;
+  State.mcAnswered=true; State.currentStep=step;
+  renderAllSteps(); renderJumpGrid();
+  // Scroll so the target step card is at the top of the centre panel
+  requestAnimationFrame(()=>{
+    const cards = document.querySelectorAll('#stepsContainer > .card');
+    const target = cards[step-1];
+    if(target){
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      document.getElementById('centerPanel').scrollTop=0;
+    }
+  });
+}
+
+function renderAllSteps(){
+  const c = document.getElementById('stepsContainer');
+  c.innerHTML='';
+  const R=State.reaction, total=R.hasReaction?8:5, TM=State.teacherMode;
+  setProgress(State.currentStep, total);
+
+  c.appendChild(makeStepCard(1,'Ions in Solution',   buildStep1(),true,true));
+  if(State.currentStep<2&&!TM){ c.appendChild(nextBtn(2)); return; }
+
+  c.appendChild(makeStepCard(2,'Predict the Products',buildStep2(),true,State.mcAnswered));
+  if(!State.mcAnswered&&!TM) return;
+  if(State.currentStep<3&&!TM){ c.appendChild(nextBtn(3)); return; }
+
+  c.appendChild(makeStepCard(3,'Apply Solubility Rules',buildStep3(),true,State.currentStep>=4||TM));
+  if(State.currentStep<4&&!TM){ c.appendChild(nextBtn(4)); return; }
+
+  c.appendChild(makeStepCard(4,'Molecular Equation',buildStep4(),true,State.currentStep>=5||TM));
+  if(State.currentStep<5&&!TM){ c.appendChild(nextBtn(5)); return; }
+
+  if(!R.hasReaction){ c.appendChild(noReactionCard()); return; }
+
+  c.appendChild(makeStepCard(5,'Complete Ionic Equation',buildStep5(),true,State.currentStep>=6||TM));
+  if(State.currentStep<6&&!TM){ c.appendChild(nextBtn(6)); return; }
+
+  c.appendChild(makeStepCard(6,'Identify Spectator Ions',buildStep6(),true,(State.currentStep>=7&&State.step6Answered)||TM));
+  if((!State.step6Answered||State.currentStep<7)&&!TM){ return; }
+
+  c.appendChild(makeStepCard(7,'Net Ionic Equation',buildStep7(),true,State.currentStep>=8||TM));
+  if(State.currentStep<8&&!TM){ c.appendChild(nextBtn(8)); return; }
+
+  c.appendChild(makeStepCard(8,'Summary',buildStep8(),true,true));
+}
+
+function makeStepCard(num,title,contentEl,active,done){
+  const card=document.createElement('div'); card.className='card'; card.style.opacity=active?'1':'0.4';
+  // Header: badge + title-row (step label + title text + Why? button)
+  const headerDiv = document.createElement('div');
+  headerDiv.className = 'step-header';
+  // Badge — shows step number (or ✓ when done)
+  const badge = document.createElement('div');
+  badge.className = `step-badge ${done?'done':''}`;
+  badge.textContent = done ? '✓' : num;
+  // Title block — "STEP N" label above the title text
+  const titleRow = document.createElement('div');
+  titleRow.className = 'step-title-row';
+  const titleBlock = document.createElement('div');
+  titleBlock.style.cssText = 'display:flex;flex-direction:column;gap:1px;flex:1;min-width:0;';
+  const stepLabel = document.createElement('div');
+  stepLabel.className = 'step-label';
+  stepLabel.textContent = `Step ${num}`;
+  const titleEl = document.createElement('div');
+  titleEl.className = 'step-title';
+  titleEl.textContent = title;
+  titleBlock.appendChild(stepLabel);
+  titleBlock.appendChild(titleEl);
+  titleRow.appendChild(titleBlock);
+  // Add Why? button to header if reaction is loaded and step is active
+  if(active && State.reaction && num >= 1 && num <= 8){
+    const whyBtnEl = makeWhyBtnSmall(num, State.reaction);
+    titleRow.appendChild(whyBtnEl);
+  }
+  headerDiv.appendChild(badge);
+  headerDiv.appendChild(titleRow);
+  card.appendChild(headerDiv);
+  if(active){const b=document.createElement('div');b.className='step-body';b.appendChild(contentEl);card.appendChild(b);}
+  return card;
+}
+
+/**
+ * makeWhyBtnSmall(stepId, R)
+ * Compact inline Why? button that opens a panel below the step body.
+ * Placed in the step header row for visibility.
+ */
+function makeWhyBtnSmall(stepId, R){
+  const frag = document.createDocumentFragment();
+  const btn = document.createElement('button');
+  btn.className = 'why-btn';
+  btn.style.cssText = 'margin-left:auto;flex-shrink:0;';
+  btn.innerHTML = 'Why?';
+  btn.setAttribute('aria-expanded','false');
+
+  // Panel will be inserted after the step-body when opened
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    const card = btn.closest('.card');
+    let existing = card.querySelector('.why-panel');
+    if(existing){
+      existing.classList.toggle('open');
+      const isOpen = existing.classList.contains('open');
+      btn.setAttribute('aria-expanded', isOpen);
+      btn.innerHTML = isOpen
+        ? 'Hide'
+        : 'Why?';
+      if(isOpen) existing.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    // Create the panel
+    const panel = document.createElement('div');
+    panel.className = 'why-panel open';
+    panel.innerHTML = `
+      <div class="why-panel-header">
+        <span class="why-panel-title"> Chemistry Reasoning</span>
+        <button class="why-panel-close">✕</button>
+      </div>
+      ${buildWhyExplanation(stepId, R)}`;
+    panel.querySelector('.why-panel-close').onclick = () => {
+      panel.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      btn.innerHTML = 'Why?';
+    };
+    card.appendChild(panel);
+    btn.setAttribute('aria-expanded','true');
+    btn.innerHTML = 'Hide';
+    setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+  };
+  frag.appendChild(btn);
+  return btn;
+}
+
+function nextBtn(target){
+  const btn=document.createElement('button');btn.className='btn btn-secondary';btn.style.marginTop='4px';
+  btn.textContent=`→ Continue to Step ${target}`;
+  btn.onclick=()=>{State.currentStep=target;renderAllSteps();};return btn;
+}
+function setProgress(current,total){
+  const pct=total>0?Math.round(current/total*100):0;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=`Step ${current} / ${total}`;
+}
+
+/* ── Step builders ── */
+function buildStep1(){
+  const div=document.createElement('div'),{compA,compB}=State.reaction;
+  const line=C=>`${C.formula}(aq) → ${C.ions.map(i=>`${i.count>1?i.count:''}${i.symbol}`).join(' + ')}`;
+  div.innerHTML=`<p>When ionic compounds hit water, they <strong>break apart into ions</strong> — completely!</p>
+    <div class="equation" style="margin-top:8px">${line(compA)}<br>${line(compB)}</div>`;
+  return div;
+}
+
+function buildStep2(){
+  const div=document.createElement('div');
+  const {compA,compB}=State.reaction, TM=State.teacherMode;
+
+  // The two correct products
+  const prod1 = balancedFormula(compA.cation, compB.anion);
+  const prod2 = balancedFormula(compB.cation, compA.anion);
+  const products = new Set([prod1, prod2]);
+
+  // The two reactants (already-known — they are the distractors)
+  const react1 = balancedFormula(compA.cation, compA.anion); // = compA.formula stripped
+  const react2 = balancedFormula(compB.cation, compB.anion);
+
+  // Build 4 tiles: 2 products + 2 reactants, shuffled
+  // Guard: if a reactant happens to equal a product, replace with formula string of compound
+  const allFour = [prod1, prod2, react1, react2];
+  // Shuffle Fisher-Yates
+  for(let i=allFour.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[allFour[i],allFour[j]]=[allFour[j],allFour[i]];}
+
+  div.innerHTML=`<p><strong>Double displacement</strong> — cations swap anion partners.<br>
+    <span style="color:var(--muted);font-size:.88rem">Select the <strong style="color:var(--accent)">2 products</strong> that form:</span></p>`;
+
+  const grid = document.createElement('div');
+  grid.className = 's2-grid';
+
+  // Track selections
+  const selected = new Set();
+  let answered = State.mcAnswered;
+
+  const hint = document.createElement('div');
+  hint.className = 's2-select-hint';
+  hint.textContent = '0 of 2 selected';
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 's2-check-btn';
+  checkBtn.textContent = 'Check My Answer';
+
+  const feedback = document.createElement('div');
+
+  const tiles = [];
+  allFour.forEach(formula=>{
+    const tile = document.createElement('button');
+    tile.className = 's2-tile';
+    tile.innerHTML = formula;
+    const isProduct = products.has(formula);
+
+    if(TM){
+      // Teacher: show all tiles, products highlighted
+      tile.disabled = true;
+      if(isProduct) tile.classList.add('correct');
+      else tile.classList.add('reactant-reveal');
+    } else if(answered){
+      // Re-render after correct answer — lock and colour
+      tile.disabled = true;
+      if(isProduct) tile.classList.add('correct');
+      else tile.classList.add('reactant-reveal');
+    } else {
+      tile.onclick = ()=>{
+        if(answered) return;
+        if(selected.has(formula)){
+          selected.delete(formula);
+          tile.classList.remove('selected');
+        } else {
+          if(selected.size >= 2) return; // max 2
+          selected.add(formula);
+          tile.classList.add('selected');
+        }
+        hint.textContent = `${selected.size} of 2 selected`;
+        checkBtn.classList.toggle('show', selected.size === 2);
+      };
+    }
+    tiles.push({tile, formula, isProduct});
+    grid.appendChild(tile);
+  });
+
+  checkBtn.onclick = ()=>{
+    if(answered) return;
+    const correct = [...selected].every(f=>products.has(f)) && selected.size===2;
+    if(correct){
+      answered = true;
+      State.mcAnswered = true;
+      // Mark tiles
+      tiles.forEach(({tile,formula,isProduct})=>{
+        tile.disabled = true;
+        tile.classList.remove('selected');
+        if(isProduct) tile.classList.add('correct');
+        else tile.classList.add('reactant-reveal');
+      });
+      checkBtn.style.display='none';
+      hint.style.display='none';
+      feedback.className='feedback-box ok';
+      feedback.innerHTML='<strong>Nice work!</strong> Those are the two products — the cations swapped partners!';
+      State.currentStep=Math.max(State.currentStep,3);
+      setTimeout(()=>renderAllSteps(), 900);
+    } else {
+      // Wrong — flash wrong tiles, reset selections
+      tiles.forEach(({tile,formula})=>{
+        if(selected.has(formula)&&!products.has(formula)){
+          tile.classList.add('wrong');
+          setTimeout(()=>tile.classList.remove('wrong'), 900);
+        }
+        tile.classList.remove('selected');
+      });
+      selected.clear();
+      hint.textContent = '0 of 2 selected';
+      checkBtn.classList.remove('show');
+      feedback.className='feedback-box err';
+      feedback.innerHTML='✗ Not quite — one or both of those are reactants. Try again!';
+    }
+  };
+
+  div.appendChild(grid);
+  div.appendChild(hint);
+  div.appendChild(checkBtn);
+  div.appendChild(feedback);
+
+  if(TM){
+    const r=document.createElement('div');r.className='teacher-reveal';
+    r.innerHTML=`<div class="teacher-reveal-label">Products (Teacher)</div>
+      <strong>${prod1}</strong> and <strong>${prod2}</strong>`;
+    div.appendChild(r);
+  }
+  return div;
+}
+
+function buildStep3(){
+  const div=document.createElement('div');
+  const {product1,product2,sol1,sol2,hasReaction}=State.reaction;
+  const TM=State.teacherMode;
+
+  // Track how many predictions the student has submitted this render
+  // (stored on State so re-renders restore state)
+  if(!State.step3Predictions) State.step3Predictions={};
+
+  // ── Helper: build the full rule-answer card (shown AFTER prediction) ──
+  const ruleRevealCard=(prod,sol)=>{
+    const formula=balancedFormula(prod.cat,prod.an);
+    const ro=SOLUBILITY_RULES.find(r=>r.id===sol.ruleId)??SOLUBILITY_RULES.at(-1);
+    const verdict=sol.soluble
+      ?`<span style="color:var(--accent3)">✓ Soluble → stays dissolved (aq)</span>`
+      :`<span style="color:var(--accent2)">✗ Insoluble → <strong>Precipitate forms ↓</strong></span>`;
+    const exRow=ro.exceptions&&!['None','N/A'].includes(ro.exceptions)
+      ?`<div class="rule-applied-row"><span class="rule-applied-label">Exceptions:</span><span class="rule-applied-value rule-exception">${ro.exceptions}</span></div>`:'';
+    return`<div class="rule-applied-box ${sol.soluble?'rule-soluble':'rule-insoluble'}" style="margin-top:8px">
+      <div class="rule-applied-header">Table F Rule <span class="rule-applied-source">(Reference Table F)</span></div>
+      <div class="rule-applied-row"><span class="rule-applied-label">Ion group:</span><span class="rule-applied-value">${ro.tableF}</span></div>
+      <div class="rule-applied-row"><span class="rule-applied-label">Rule:</span><span class="rule-applied-value">${ro.rule}</span></div>
+      ${exRow}
+      <div class="rule-applied-verdict"><span class="rule-applied-formula">${formula}</span> → ${verdict}</div>
+    </div>`;
+  };
+
+  // ── Helper: check if both predictions are answered ──
+  const checkBothAnswered=()=>{
+    const p=State.step3Predictions;
+    if(p.prod1 !== undefined && p.prod2 !== undefined){
+      // Show summary, add Why? buttons, minimise Table F
+      const sumEl=div.querySelector('#s3summary');
+      if(sumEl){
+        sumEl.innerHTML=hasReaction
+          ?'One product is insoluble — <strong>precipitation reaction</strong> occurs.'
+          :'✓ No precipitate forms — both products are soluble. Write: <strong>No Reaction (NR)</strong>.';
+        sumEl.classList.add('show');
+      }
+      // Append Why? buttons into each reveal card
+      [[product1,sol1,'prod1'],[product2,sol2,'prod2']].forEach(([prod,sol,key])=>{
+        const formula=balancedFormula(prod.cat,prod.an);
+        const whyCtx=sol.soluble?{ruleId:sol.ruleId,formula}:{ruleId:sol.ruleId,formula,cation:prod.cat};
+        const whyBtn=makeInlineWhyBtn(sol.soluble?'soluble_product':'insoluble_product',State.reaction,whyCtx);
+        const revEl=div.querySelector(`#s3reveal-${key}`);
+        if(revEl&&!revEl.querySelector('.why-btn')) revEl.appendChild(whyBtn);
+      });
+      // Table F stays in whatever state student left it
+      renderSolubilityRulesSidebar(!sol1.soluble?sol1.ruleId:sol2.ruleId);
+    }
+  };
+
+  // ── Helper: handle a single prediction click ──
+  // prodKey='prod1'|'prod2', chosenSoluble=true|false, sol=actual sol obj
+  // btnSoluble=btn for soluble, btnInsol=btn for insol, fbEl=feedback div, revEl=reveal container
+  const handlePredict=(prodKey,prod,sol,chosenSoluble,btnSoluble,btnInsol,fbEl,revEl)=>{
+    if(State.step3Predictions[prodKey]!==undefined) return; // already answered
+    State.step3Predictions[prodKey]=chosenSoluble;
+
+    const correct=chosenSoluble===sol.soluble;
+    const formula=balancedFormula(prod.cat,prod.an);
+    const ro=SOLUBILITY_RULES.find(r=>r.id===sol.ruleId)??SOLUBILITY_RULES.at(-1);
+
+    // Style buttons
+    [btnSoluble,btnInsol].forEach(b=>b.disabled=true);
+    if(chosenSoluble){
+      btnSoluble.classList.add(correct?'chosen-correct':'chosen-wrong');
+      if(!correct) btnInsol.classList.add('reveal-correct');
+    } else {
+      btnInsol.classList.add(correct?'chosen-correct':'chosen-wrong');
+      if(!correct) btnSoluble.classList.add('reveal-correct');
+    }
+
+    // Feedback message — brief, rule card shown below
+    const fbMsg=correct
+      ? (sol.soluble
+          ? `✓ Correct! ${formula} is soluble — all ions stay dissolved in water.`
+          : `✓ Correct! ${formula} is insoluble — it settles out as a precipitate.`)
+      : (sol.soluble
+          ? `✗ Not quite — ${formula} is actually soluble. Check the highlighted rule in Table F.`
+          : `✗ Not quite — ${formula} is actually insoluble. Check the highlighted rule in Table F.`);
+    fbEl.textContent=fbMsg;
+    fbEl.className=`s3-feedback show ${correct?'ok':'err'}`;
+
+    // Reveal the rule card
+    revEl.innerHTML=ruleRevealCard(prod,sol);
+
+    // Store the relevant rule so "Open Table F" jumps straight to it —
+    // but don't force the modal open. Student opens when they choose.
+    const ruleId=sol.ruleId;
+    State.step3LastHighlight=ruleId;
+    const modal=document.getElementById('tfmModal');
+    if(modal&&modal.classList.contains('open')&&!modal.classList.contains('minimised')){
+      // If student already has Table F open, update the highlight quietly
+      renderTFModal(ruleId);
+      setTimeout(()=>{
+        const el=modal.querySelector('.tablef-rule-card.highlighted');
+        if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+      },120);
+    }
+    // Never force-open — student decides when to consult Table F
+
+    checkBothAnswered();
+  };
+
+  // ── Build the prediction widget for one product ──
+  const makePredictWidget=(prod,sol,prodKey,idx)=>{
+    const formula=balancedFormula(prod.cat,prod.an);
+    const alreadyAnswered=State.step3Predictions[prodKey]!==undefined;
+    const card=document.createElement('div');
+    card.className='s3-product-card'+(alreadyAnswered?(State.step3Predictions[prodKey]===sol.soluble?' answered-correct':' answered-wrong'):'');
+
+    // Formula + prompt
+    const fmtEl=document.createElement('div');
+    fmtEl.className='s3-product-formula';
+    fmtEl.textContent=`Product ${idx}: ${formula}`;
+    card.appendChild(fmtEl);
+
+    if(!alreadyAnswered){
+      const prompt=document.createElement('div');
+      prompt.className='s3-product-prompt';
+      prompt.textContent='Is this compound soluble or insoluble in water?';
+      card.appendChild(prompt);
+    }
+
+    // Prediction buttons
+    const btnWrap=document.createElement('div');
+    btnWrap.className='s3-predict-btns';
+    const btnSoluble=document.createElement('button');
+    btnSoluble.className='s3-predict-btn';
+    btnSoluble.textContent='✓ Soluble';
+    const btnInsol=document.createElement('button');
+    btnInsol.className='s3-predict-btn';
+    btnInsol.textContent='✗ Insoluble';
+    btnWrap.appendChild(btnSoluble);
+    btnWrap.appendChild(btnInsol);
+    card.appendChild(btnWrap);
+
+    // Feedback + reveal areas
+    const fbEl=document.createElement('div');
+    fbEl.className='s3-feedback';
+    card.appendChild(fbEl);
+    const revEl=document.createElement('div');
+    revEl.id=`s3reveal-${prodKey}`;
+    card.appendChild(revEl);
+
+    // If already answered (re-render), restore the revealed state
+    if(alreadyAnswered){
+      btnSoluble.disabled=true; btnInsol.disabled=true;
+      const wasCorrect=State.step3Predictions[prodKey]===sol.soluble;
+      if(State.step3Predictions[prodKey]){
+        btnSoluble.classList.add(wasCorrect?'chosen-correct':'chosen-wrong');
+        if(!wasCorrect) btnInsol.classList.add('reveal-correct');
+      } else {
+        btnInsol.classList.add(wasCorrect?'chosen-correct':'chosen-wrong');
+        if(!wasCorrect) btnSoluble.classList.add('reveal-correct');
+      }
+      const fbMsg=wasCorrect
+        ?(sol.soluble?`✓ Correct! ${formula} is soluble.`:`✓ Correct! ${formula} is insoluble.`)
+        :(sol.soluble?`✗ ${formula} is actually soluble.`:`✗ ${formula} is actually insoluble.`);
+      fbEl.textContent=fbMsg;
+      fbEl.className=`s3-feedback show ${wasCorrect?'ok':'err'}`;
+      revEl.innerHTML=ruleRevealCard(prod,sol);
+    }
+
+    btnSoluble.onclick=()=>handlePredict(prodKey,prod,sol,true,btnSoluble,btnInsol,fbEl,revEl);
+    btnInsol.onclick  =()=>handlePredict(prodKey,prod,sol,false,btnSoluble,btnInsol,fbEl,revEl);
+    return card;
+  };
+
+  // ── Prompt banner ──
+  const promptBanner=document.createElement('div');
+  promptBanner.className='step3-tablef-prompt';
+  promptBanner.innerHTML=`
+    
+    <span class="s3tp-text">Consult <strong>Reference Table F</strong>, then predict whether each product is soluble or insoluble.</span>
+    <button class="s3tp-btn" onclick="openTFModal(State.step3LastHighlight||null)">Open Table F</button>`;
+  div.appendChild(promptBanner);
+
+  // ── Two prediction widgets ──
+  const wrap=document.createElement('div');
+  wrap.className='s3-predict-wrap';
+  wrap.appendChild(makePredictWidget(product1,sol1,'prod1',1));
+  wrap.appendChild(makePredictWidget(product2,sol2,'prod2',2));
+  div.appendChild(wrap);
+
+  // ── Summary (hidden until both answered) ──
+  const sumEl=document.createElement('div');
+  sumEl.id='s3summary';
+  sumEl.className='s3-summary rule-box';
+  div.appendChild(sumEl);
+
+  // ── Teacher mode: skip prediction widgets, show answers directly ──
+  if(TM){
+    // Replace prediction buttons with immediate rule reveal
+    div.querySelectorAll('.s3-predict-btns').forEach(w=>w.style.display='none');
+    div.querySelectorAll('.s3-product-prompt').forEach(p=>p.style.display='none');
+    div.querySelectorAll('[id^="s3reveal-"]').forEach((el,i)=>{
+      const [prod,sol]=i===0?[product1,sol1]:[product2,sol2];
+      el.innerHTML=ruleRevealCard(prod,sol);
+    });
+    sumEl.innerHTML=hasReaction?'Precipitation reaction!':'✓ No precipitate forms — both products are soluble. Write: No Reaction (NR).';
+    sumEl.classList.add('show');
+    // Teacher Why? buttons
+    [[product1,sol1,'prod1'],[product2,sol2,'prod2']].forEach(([prod,sol,key])=>{
+      const formula=balancedFormula(prod.cat,prod.an);
+      const whyCtx=sol.soluble?{ruleId:sol.ruleId,formula}:{ruleId:sol.ruleId,formula,cation:prod.cat};
+      const whyBtn=makeInlineWhyBtn(sol.soluble?'soluble_product':'insoluble_product',State.reaction,whyCtx);
+      const revEl=div.querySelector(`#s3reveal-${key}`);
+      if(revEl) revEl.appendChild(whyBtn);
+    });
+    const ppt=!sol1.soluble?`${balancedFormula(product1.cat,product1.an)}(s)`:`${balancedFormula(product2.cat,product2.an)}(s)`;
+    const tr=document.createElement('div');tr.className='teacher-reveal';
+    tr.innerHTML=`<div class="teacher-reveal-label">Quick Reference</div>${hasReaction?`Precipitate: <strong>${ppt}</strong>`:'Both products soluble — no precipitate. Write NR.'}`;
+    div.appendChild(tr);
+  }
+
+  renderSolubilityRulesSidebar(!sol1.soluble?sol1.ruleId:sol2.ruleId);
+
+  // Table F is available via the "Open Table F" button — student opens it when ready.
+  // (No auto-open here so it doesn't interrupt the workflow.)
+
+  // If both already answered on re-render, restore the summary
+  if(State.step3Predictions.prod1!==undefined && State.step3Predictions.prod2!==undefined){
+    sumEl.innerHTML=hasReaction
+      ?'One product is insoluble — <strong>precipitation reaction</strong> occurs.'
+      :'✓ No precipitate forms — both products are soluble. Write: <strong>No Reaction (NR)</strong>.';
+    sumEl.classList.add('show');
+    [[product1,sol1,'prod1'],[product2,sol2,'prod2']].forEach(([prod,sol,key])=>{
+      const formula=balancedFormula(prod.cat,prod.an);
+      const whyCtx=sol.soluble?{ruleId:sol.ruleId,formula}:{ruleId:sol.ruleId,formula,cation:prod.cat};
+      const whyBtn=makeInlineWhyBtn(sol.soluble?'soluble_product':'insoluble_product',State.reaction,whyCtx);
+      const revEl=div.querySelector(`#s3reveal-${key}`);
+      if(revEl&&!revEl.querySelector('.why-btn')) revEl.appendChild(whyBtn);
+    });
+  }
+
+  return div;
+}
+
+function buildStep4(){
+  const div=document.createElement('div'),R=State.reaction;
+  div.innerHTML=`<p>The <strong>molecular equation</strong> shows full formulas with states:</p>
+    <div class="equation" style="margin-top:8px">${R.molEq}</div>
+    ${!R.hasReaction?'<div class="rule-box" style="margin-top:8px">Both products stay dissolved — no solid forms. Write: <strong>No Reaction (NR)</strong>.</div>':''}`;
+  return div;
+}
+
+function buildStep5(){
+  const div=document.createElement('div'),{ionTerms}=State.reaction;
+  const rs=ts=>ts.map(t=>`<span>${t.text}</span>`).join(' + ');
+  div.innerHTML=`<p>Split every <strong>(aq)</strong> compound into its ions. Solids <strong>(s)</strong> stay together.</p>
+    <div class="equation" style="margin-top:8px">
+      ${rs(ionTerms.filter(t=>t.side==='left'))} → ${rs(ionTerms.filter(t=>t.side==='right'))}
+    </div>
+    <div class="feedback-box info" style="margin-top:10px">Only aqueous (aq) compounds split — the precipitate (s) stays intact.</div>`;
+  return div;
+}
+
+function buildStep6(){
+  const div=document.createElement('div');
+  const {spectatorSymbols, ionTerms}=State.reaction;
+  const TM=State.teacherMode;
+
+  // Edge case: no spectator ions — just show info and advance
+  if(!spectatorSymbols.length){
+    div.innerHTML=`<p><strong>Spectator ions</strong> appear unchanged on both sides and don't react.</p>
+      <div class="feedback-box info" style="margin-top:10px">
+        No spectator ions here — every ion takes part in this reaction!
+      </div>`;
+    if(!TM){
+      // Auto-advance after a brief moment since there's nothing to select
+      if(State.currentStep<7) State.currentStep=7;
+    }
+    return div;
+  }
+
+  div.innerHTML=`<p><strong>Spectator ions</strong> appear unchanged on both sides — they just watch and don't react.</p>
+    <p style="margin-top:6px;color:var(--muted);font-size:.88rem">
+      Select the <strong style="color:var(--accent)">${spectatorSymbols.length === 1 ? '1 spectator ion' : spectatorSymbols.length + ' spectator ions'}</strong> from the choices below:
+    </p>`;
+
+  // Build 4 tile choices: all unique ion symbols from ionTerms (left side)
+  const allIonSymbols = [...new Set(ionTerms.filter(t=>t.side==='left').map(t=>t.text))];
+  // Pad to 4 if fewer (shouldn't happen in practice, but safe)
+  // Shuffle Fisher-Yates
+  const pool = [...allIonSymbols];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  // Ensure we have exactly 4 (trim if more)
+  const tiles4 = pool.slice(0,4);
+  // Make sure all spectator symbols are in tiles4 (they should be, since spectators come from ionTerms)
+  spectatorSymbols.forEach(sym=>{
+    if(!tiles4.includes(sym)) tiles4[tiles4.length-1]=sym;
+  });
+  // Re-shuffle
+  for(let i=tiles4.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[tiles4[i],tiles4[j]]=[tiles4[j],tiles4[i]];}
+
+  const specSet = new Set(spectatorSymbols);
+  const needCount = spectatorSymbols.length;
+  const answered = !!State.step6Answered;
+  const selected = new Set();
+
+  const grid = document.createElement('div');
+  grid.className = 's2-grid';
+  grid.style.marginTop = '14px';
+
+  const hint = document.createElement('div');
+  hint.className = 's6-hint';
+  hint.textContent = `0 of ${needCount} selected`;
+
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 's2-check-btn';
+  checkBtn.textContent = `Check My Answer`;
+
+  const feedback = document.createElement('div');
+
+  tiles4.forEach(sym=>{
+    const tile = document.createElement('button');
+    tile.className = 's2-tile';
+    tile.innerHTML = sym;
+    tile.dataset.sym = sym;   // store for reliable lookup
+    const isSpec = specSet.has(sym);
+
+    if(TM || answered){
+      tile.disabled = true;
+      if(isSpec) tile.classList.add('correct');
+      else tile.classList.add('reactant-reveal');
+    } else {
+      tile.onclick = ()=>{
+        if(answered) return;
+        if(selected.has(sym)){
+          selected.delete(sym);
+          tile.classList.remove('selected');
+        } else {
+          if(selected.size >= needCount) return;
+          selected.add(sym);
+          tile.classList.add('selected');
+        }
+        hint.textContent = `${selected.size} of ${needCount} selected`;
+        checkBtn.classList.toggle('show', selected.size === needCount);
+      };
+    }
+    grid.appendChild(tile);
+  });
+
+  checkBtn.onclick = ()=>{
+    if(answered) return;
+    const correct = selected.size === needCount && [...selected].every(s=>specSet.has(s));
+    if(correct){
+      State.step6Answered = true;
+      grid.querySelectorAll('.s2-tile').forEach(t=>{
+        t.disabled=true;
+        t.classList.remove('selected');
+        if(specSet.has(t.dataset.sym)) t.classList.add('correct');
+        else t.classList.add('reactant-reveal');
+      });
+      checkBtn.style.display='none';
+      hint.style.display='none';
+      feedback.className='feedback-box ok';
+      feedback.innerHTML=`<strong>Exactly right!</strong> ${spectatorSymbols.join(' and ')} ${needCount===1?'appears':'appear'} unchanged on both sides — cross ${needCount===1?'it':'them'} out!`;
+      State.currentStep=Math.max(State.currentStep,7);
+      setTimeout(()=>renderAllSteps(), 900);
+    } else {
+      grid.querySelectorAll('.s2-tile').forEach(t=>{
+        if(selected.has(t.dataset.sym) && !specSet.has(t.dataset.sym)){
+          t.classList.add('wrong');
+          setTimeout(()=>t.classList.remove('wrong'), 900);
+        }
+        t.classList.remove('selected');
+      });
+      selected.clear();
+      hint.textContent = `0 of ${needCount} selected`;
+      checkBtn.classList.remove('show');
+      feedback.className='feedback-box err';
+      feedback.innerHTML=`✗ Not quite — look for ions that show up <em>unchanged on both sides</em> of the complete ionic equation. Try again!`;
+    }
+  };
+
+  div.appendChild(grid);
+  div.appendChild(hint);
+  div.appendChild(checkBtn);
+  div.appendChild(feedback);
+
+  if(TM){
+    const r=document.createElement('div');r.className='teacher-reveal';
+    r.innerHTML=`<div class="teacher-reveal-label">Spectator Ions (Teacher)</div>
+      <strong>${spectatorSymbols.join(' and ')}</strong> — appear on both sides, unchanged.`;
+    div.appendChild(r);
+  }
+
+  return div;
+}
+
+function buildStep7(){
+  const div=document.createElement('div'),{netLeft,netRight}=State.reaction;
+  const netStr = netIonicString(State.reaction);
+  div.innerHTML=`<p>Drop the spectators. What's left is the <strong>net ionic equation</strong> — the real chemistry:</p>
+    <div class="equation" style="margin-top:8px;border-left-color:var(--accent3)">${netStr}</div>
+    <div class="feedback-box ok" style="margin-top:10px">✓ Only the ions that form the precipitate remain. Charge and atoms balance perfectly.</div>`;
+  return div;
+}
+
+function buildStep8(){
+  const div=document.createElement('div');
+  const {precipitates,spectatorSymbols,molEq,ionTerms}=State.reaction, TM=State.teacherMode;
+  const pptNames=precipitates.map(p=>balancedFormula(p.cat,p.an)+'(s)').join(', ');
+  const netStr=netIonicString(State.reaction);
+  const compIonic=ionTerms.filter(t=>t.side==='left').map(t=>t.text).join(' + ')
+    +' → '+ionTerms.filter(t=>t.side==='right').map(t=>t.text).join(' + ');
+  const headline = TM ? 'Reaction Summary' : 'You crushed it!';
+  const sub = TM ? 'All equations at a glance' : 'Full breakdown — Regents-ready';
+  const box = document.createElement('div');
+  box.className = 's8-summary';
+  box.innerHTML = `
+    <div class="s8-header">
+      <div class="s8-trophy">${TM?'▶':'★'}</div>
+      <div>
+        <div class="s8-title">${headline}</div>
+        <div class="s8-subtitle">${sub}</div>
+      </div>
+    </div>
+    <div class="s8-facts">
+      <div class="s8-fact">
+        <div class="s8-fact-label">Precipitate</div>
+        <div class="s8-fact-value">${pptNames}</div>
+      </div>
+      <div class="s8-fact">
+        <div class="s8-fact-label">Spectator Ions</div>
+        <div class="s8-fact-value">${spectatorSymbols.join(', ')||'None'}</div>
+      </div>
+    </div>
+    <div class="s8-equations">
+      <div>
+        <div class="s8-eq-label">Molecular</div>
+        <div class="equation" style="margin-top:0;margin-bottom:4px">${molEq}</div>
+      </div>
+      <div>
+        <div class="s8-eq-label">Complete Ionic</div>
+        <div class="equation" style="margin-top:0;margin-bottom:4px">${compIonic}</div>
+      </div>
+      <div>
+        <div class="s8-eq-label">Net Ionic</div>
+        <div class="equation s8-net" style="margin-top:0">${netStr}</div>
+      </div>
+    </div>
+    <button class="s8-try-btn" onclick="randomReaction()">Try Another Reaction</button>
+  `;
+  div.appendChild(box);
+  return div;
+}
+
+function noReactionCard(){
+  const d=document.createElement('div');
+  d.innerHTML=`<div class="no-rxn-badge">
+    <div class="no-rxn-title"> No precipitate forms.</div>
+    <div class="no-rxn-body">Both predicted products are soluble in water, so all ions remain dissolved. No solid forms and no visible change occurs.</div>
+    <div class="no-rxn-write">Write: <strong>No Reaction (NR)</strong></div>
+  </div>`;
+  return d;
+}
+
+/**
+ * makeInlineWhyBtn(stepId, R, extra)
+ * Smaller inline Why? that appears within a card body (not the header).
+ */
+function makeInlineWhyBtn(stepId, R, extra){
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'margin-top:8px;';
+
+  const btn = document.createElement('button');
+  btn.className = 'why-btn';
+  btn.innerHTML = 'Why?';
+  btn.setAttribute('aria-expanded','false');
+
+  const panel = document.createElement('div');
+  panel.className = 'why-panel';
+  panel.innerHTML = `
+    <div class="why-panel-header">
+      <span class="why-panel-title"> Chemistry Reasoning</span>
+      <button class="why-panel-close">✕</button>
+    </div>
+    ${buildWhyExplanation(stepId, R, extra)}`;
+  panel.querySelector('.why-panel-close').onclick = () => {
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    btn.innerHTML = 'Why?';
+  };
+
+  btn.onclick = () => {
+    const isOpen = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+    btn.innerHTML = isOpen
+      ? 'Hide'
+      : 'Why?';
+    if(isOpen) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+
+  wrap.appendChild(btn);
+  wrap.appendChild(panel);
+  return wrap;
+}
+
+
+/* ================================================================
+   §9  FIND THE MISTAKE MODE
+================================================================ */
+function renderMistakeMode(){
+  const c=document.getElementById('stepsContainer');c.innerHTML='';
+  State.mistakeAnswered=false;
+  const sc=MISTAKE_SCENARIOS[State.mistakeIndex%MISTAKE_SCENARIOS.length];
+  const sn=(State.mistakeIndex%MISTAKE_SCENARIOS.length)+1;
+  setProgress(0,0);
+  document.getElementById('progressLabel').textContent=`Scenario ${sn} / ${MISTAKE_SCENARIOS.length}`;
+
+  // Header — neutral framing so "correct work" scenarios aren't telegraphed
+  const h=document.createElement('div');h.className='mistake-header';
+  h.innerHTML=`<strong>Analyze the Student's Work</strong><br><span style="font-size:.9rem;color:#fff">Student analyzed: <strong>${sc.title}</strong></span>`;
+  c.appendChild(h);
+
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=`<div class="card-title">Student's Work</div>
+    <div class="mistake-work">${sc.work}</div>
+    <div class="card-title">Evaluate this work — is there an error?</div>`;
+
+  sc.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    // In teacher mode, highlight the correct answer
+    btn.className='mc-option'+(State.teacherMode&&i===sc.correct?' correct':'');
+    btn.textContent=opt;
+    if(State.teacherMode) btn.disabled=true;
+
+    btn.onclick=()=>{
+      if(State.mistakeAnswered) return;
+      State.mistakeAnswered=true;
+      const ok=i===sc.correct;
+      btn.classList.add(ok?'correct':'wrong');
+      card.querySelectorAll('.mc-option').forEach(b=>b.disabled=true);
+      if(!ok) card.querySelectorAll('.mc-option')[sc.correct].classList.add('correct');
+
+      // Feedback message adapts to whether this was a correct-work scenario
+      const fb=document.createElement('div');fb.className=`feedback-box ${ok?'ok':'err'}`;
+      if(sc.isCorrect){
+        // Correct-work scenario
+        fb.innerHTML=ok
+          ? `✓ Correct! This student's work has no errors. ${sc.errorDesc}`
+          : `✗ Not quite. There is actually no mistake here. ${sc.errorDesc}<br><br>
+             <strong>Net ionic equation:</strong> <code>${sc.netIonic}</code>`;
+      } else {
+        // Error scenario
+        fb.innerHTML=`${ok?'✓ Correct!':'✗ Not quite.'} ${sc.errorDesc}<br><br>
+          <strong>Correct net ionic:</strong> <code>${sc.netIonic}</code>`;
+      }
+      card.appendChild(fb);
+
+      // Why? explanation panel
+      const whyWrap=document.createElement('div');whyWrap.style.marginTop='10px';
+      const whyBtn2=document.createElement('button');
+      whyBtn2.className='why-btn';
+      whyBtn2.innerHTML='<span class="why-icon"></span> Why is this the correct answer?';
+      const whyPanel2=document.createElement('div');
+      whyPanel2.className='why-panel';
+      whyPanel2.innerHTML=`
+        <div class="why-panel-header">
+          <span class="why-panel-title"> Chemistry Reasoning</span>
+          <button class="why-panel-close">✕</button>
+        </div>
+        <p>${sc.errorDesc}</p>
+        <p style="margin-top:8px"><strong>${sc.isCorrect?'Correct net ionic equation:':'The correct net ionic equation is:'}</strong></p>
+        <div style="font-family:'JetBrains Mono',monospace;padding:8px;background:var(--bg);border-radius:6px;border-left:3px solid var(--accent3);margin-top:4px;color:var(--accent3)">${sc.netIonic}</div>
+        <span class="why-rule-chip" style="margin-top:10px"> ${sc.isCorrect?'Correct work: ions properly split, precipitate kept intact, spectators cancelled, equation balanced':'In ionic equations: keep precipitates as (s), cancel spectator ions, balance all charges'}</span>`;
+      whyPanel2.querySelector('.why-panel-close').onclick=()=>{
+        whyPanel2.classList.remove('open');
+        whyBtn2.innerHTML='<span class="why-icon"></span> Why is this the correct answer?';
+      };
+      whyBtn2.onclick=()=>{
+        const isOpen=whyPanel2.classList.toggle('open');
+        whyBtn2.innerHTML=isOpen
+          ?'Hide explanation'
+          :'<span class="why-icon"></span> Why is this the correct answer?';
+        if(isOpen) whyPanel2.scrollIntoView({behavior:'smooth',block:'nearest'});
+      };
+      whyWrap.appendChild(whyBtn2);
+      whyWrap.appendChild(whyPanel2);
+      card.appendChild(whyWrap);
+
+      const nb=document.createElement('button');nb.className='btn btn-secondary';nb.style.marginTop='12px';
+      nb.textContent='→ Next Scenario';nb.onclick=()=>{State.mistakeIndex++;renderMistakeMode();};
+      card.appendChild(nb);
+    };
+    card.appendChild(btn);
+  });
+
+  if(State.teacherMode){
+    const r=document.createElement('div');r.className='teacher-reveal';
+    r.innerHTML=`<div class="teacher-reveal-label">Answer (Teacher)</div>
+      ${sc.isCorrect?'<span style="color:var(--accent3)">✓ No mistake — this work is correct.</span><br><br>':''}
+      ${sc.errorDesc}<br><br>
+      <strong>${sc.isCorrect?'Net ionic:':'Correct net ionic:'}</strong> <code>${sc.netIonic}</code>`;
+    card.appendChild(r);
+  }
+  c.appendChild(card);
+}
+
+
+/* ================================================================
+   §10  REGENTS PRACTICE — QUESTION GENERATORS
+================================================================ */
+
+const QUESTION_TYPES = ['precipitate','spectator','netIonic','solubilityRule'];
+
+function randomPrecipPair(){
+  const keys = Object.keys(COMPOUNDS);
+  let kA, kB, R, tries=0;
+  do {
+    kA = keys[Math.floor(Math.random()*keys.length)];
+    kB = keys[Math.floor(Math.random()*keys.length)];
+    if(kA===kB){ tries++; continue; }
+    R = runReaction(kA,kB);
+    tries++;
+  } while((!R?.hasReaction || !R?.valid) && tries<60);
+  if(!R?.hasReaction || !R?.valid){
+    kA='AgNO3'; kB='NaCl'; R=runReaction(kA,kB);
+  }
+  return {kA, kB, R};
+}
+
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+function labelOptions(opts, correctText){
+  const letters=['A','B','C','D'];
+  const correctIdx = opts.indexOf(correctText);
+  return { options: opts.map((text,i)=>({letter:letters[i],text})), correctIdx };
+}
+
+function genQ_precipitate(){
+  const {kA,kB,R} = randomPrecipPair();
+  const ppt = R.precipitates[0];
+  const pptText = ppt.formula+'(s)';
+  const d1 = ppt.formula+'(aq)';
+  const solProd = R.sol1.soluble
+    ? balancedFormula(R.product1.cat,R.product1.an)
+    : balancedFormula(R.product2.cat,R.product2.an);
+  const d2 = solProd+'(aq)';
+  const d3 = ppt.formula;
+  const pool = shuffle([...new Set([d1,d2,d3].filter(x=>x!==pptText))]).slice(0,3);
+  const opts = shuffle([pptText,...pool]);
+  const {options,correctIdx} = labelOptions(opts,pptText);
+  const ruleObj = SOLUBILITY_RULES.find(r=>r.id===ppt.solubility.ruleId)??SOLUBILITY_RULES.at(-1);
+  return {
+    type:'Precipitate Identification', kA, kB, R,
+    stem:`When aqueous solutions of <strong>${R.compA.name}</strong> and <strong>${R.compB.name}</strong> are mixed, which compound forms as a precipitate?`,
+    reactionHTML:`${R.compA.formula}(aq) + ${R.compB.formula}(aq) → ?`,
+    options, correctIdx,
+    explanation:`<strong>${pptText}</strong> is insoluble according to Reference Table F. ${ruleObj.rule}`,
+    feedbackOk:`✓ Correct! ${ppt.formula} is insoluble and settles out as a solid precipitate.`,
+    feedbackErr:`The precipitate is <strong>${pptText}</strong>.`,
+    ruleHint:`Table F (${ruleObj.tableF}): ${ruleObj.rule}`,
+    validAtoms: true, validCharge: true,
+  };
+}
+
+function genQ_spectator(){
+  const {kA,kB,R} = randomPrecipPair();
+  if(!R.spectatorSymbols.length) return genQ_precipitate();
+  const correctText = R.spectatorSymbols.join(' and ');
+  const d1 = R.spectatorSymbols.length>1 ? R.spectatorSymbols[0] : null;
+  const reactIds = [...new Set(R.netLeft.filter(t=>!t.issolid&&ION_DATA[t.id]).map(t=>t.id))];
+  const d2 = reactIds.length ? ION_DATA[reactIds[0]].symbol : null;
+  const d3 = d2&&R.spectatorSymbols[0] ? `${R.spectatorSymbols[0]} and ${d2}` : null;
+  const pool = shuffle([d1,d2,d3].filter(x=>x&&x!==correctText)).slice(0,3);
+  const opts = shuffle([correctText,...pool]);
+  const {options,correctIdx} = labelOptions(opts,correctText);
+  return {
+    type:'Spectator Ion Identification', kA, kB, R,
+    stem:`In the reaction of <strong>${R.compA.name}</strong> and <strong>${R.compB.name}</strong>, which ions are spectator ions?`,
+    reactionHTML: R.molEq,
+    options, correctIdx,
+    explanation:`Spectator ions appear unchanged on both sides of the complete ionic equation. Here, <strong>${correctText}</strong> do not form the precipitate and remain as dissolved ions.`,
+    feedbackOk:`✓ Correct! Spectator ions are not consumed; they exist in solution before and after the reaction.`,
+    feedbackErr:`The spectator ions are <strong>${correctText}</strong> — they appear unchanged on both sides.`,
+    ruleHint:`Spectator ions = ions present in solution that do NOT participate in forming the precipitate.`,
+    validAtoms:true, validCharge:true,
+  };
+}
+
+function genQ_netIonic(){
+  const {kA,kB,R} = randomPrecipPair();
+  const ppt = R.precipitates[0];
+  const correctNet = netIonicString(R);
+  const netLeftText  = R.netLeft.map(t=>t.text).join(' + ');
+  const netRightText = R.netRight.map(t=>t.text).join(' + ');
+  const d1 = (() => {
+    const strippedLeft = R.netLeft.map(t=> t.text.replace(/^\d+\s*/,'')).join(' + ');
+    return strippedLeft !== netLeftText ? `${strippedLeft} → ${netRightText}` : null;
+  })();
+  const leftAll  = R.ionTerms.filter(t=>t.side==='left').map(t=>t.text).join(' + ');
+  const rightAll = R.ionTerms.filter(t=>t.side==='right').map(t=>t.text).join(' + ');
+  const d2 = `${leftAll} → ${rightAll}`;
+  const d3 = `${netLeftText} → ${ION_DATA[ppt.cat].symbol}(aq) + ${ION_DATA[ppt.an].symbol}(aq)`;
+  const pool = shuffle([d1,d2,d3].filter(x=>x&&x!==correctNet)).slice(0,3);
+  while(pool.length<3) pool.push(`${R.compA.formula}(aq) + ${R.compB.formula}(aq) → ${ppt.formula}(s)`);
+  const opts = shuffle([correctNet,...pool.slice(0,3)]);
+  const {options,correctIdx} = labelOptions(opts,correctNet);
+  const leftQ  = R.netLeft.reduce((sum,t)=>{ const m=t.text.match(/^(\d+)/); return sum+(m?+m[1]:1)*(ION_DATA[t.id]?.charge??0); },0);
+  const rightQ = 0;
+  const chargeOk = leftQ===rightQ;
+  return {
+    type:'Net Ionic Equation', kA, kB, R,
+    stem:`Which of the following is the correct net ionic equation for the reaction between <strong>${R.compA.name}</strong> and <strong>${R.compB.name}</strong>?`,
+    reactionHTML: R.molEq,
+    options, correctIdx,
+    explanation:`The net ionic equation removes spectator ions (${R.spectatorSymbols.join(', ')||'none'}) and shows only the ions that form the precipitate. Correct stoichiometric coefficients ensure charge balance.`,
+    feedbackOk:`✓ Correct! The net ionic equation is balanced for both atoms and charge.`,
+    feedbackErr:`The correct net ionic equation is: <strong>${correctNet}</strong>`,
+    ruleHint:`Net ionic = complete ionic minus spectator ions. Check: all coefficients must satisfy charge balance.`,
+    validAtoms:true, validCharge:chargeOk,
+  };
+}
+
+function genQ_solubilityRule(){
+  const {kA,kB,R} = randomPrecipPair();
+  const ppt = R.precipitates[0];
+  const correctRuleObj = SOLUBILITY_RULES.find(r=>r.id===ppt.solubility.ruleId)??SOLUBILITY_RULES.at(-1);
+  const correctText = correctRuleObj.rule;
+  const otherRules = SOLUBILITY_RULES.filter(r=>r.id!==correctRuleObj.id&&r.id!=='default');
+  const pool = shuffle(otherRules).slice(0,3).map(r=>r.rule);
+  const opts = shuffle([correctText,...pool]);
+  const {options,correctIdx} = labelOptions(opts,correctText);
+  return {
+    type:'Solubility Rule (Table F)', kA, kB, R,
+    stem:`The compound <strong>${ppt.formula}(s)</strong> forms as a precipitate when <strong>${R.compA.name}</strong> and <strong>${R.compB.name}</strong> are mixed. Which Reference Table F rule explains this?`,
+    reactionHTML: R.molEq,
+    options, correctIdx,
+    explanation:`According to Table F, <strong>${correctRuleObj.tableF}</strong>: ${correctText}. Since ${ppt.formula} contains ${ION_DATA[ppt.cat]?.symbol??ppt.cat} and ${ION_DATA[ppt.an]?.symbol??ppt.an}, this rule makes it insoluble.`,
+    feedbackOk:`✓ Correct! That Table F rule directly explains the insolubility of ${ppt.formula}.`,
+    feedbackErr:`The applicable rule is: <strong>${correctText}</strong>`,
+    ruleHint:`Ion group: ${correctRuleObj.tableF}. Exceptions: ${correctRuleObj.exceptions}.`,
+    validAtoms:true, validCharge:true,
+  };
+}
+
+function generateRegentsQuestion(){
+  const type = QUESTION_TYPES[Math.floor(Math.random()*QUESTION_TYPES.length)];
+  switch(type){
+    case 'precipitate':    return genQ_precipitate();
+    case 'spectator':      return genQ_spectator();
+    case 'netIonic':       return genQ_netIonic();
+    case 'solubilityRule': return genQ_solubilityRule();
+    default:               return genQ_precipitate();
+  }
+}
+
+/* ── Regents UI ── */
+function renderRegentsMode(){
+  document.getElementById('stepsContainer').style.display='none';
+  document.getElementById('progressFill').parentElement.parentElement.style.display='none';
+  const rp=document.getElementById('regentsPanel');
+  rp.style.display='flex'; rp.innerHTML='';
+  cancelAnimationFrame(regSimId);
+
+  const Q=generateRegentsQuestion();
+  State.regents.currentQ=Q; State.regents.answered=false;
+
+  const {score,total,streak}=State.regents;
+  const pct=total>0?Math.round(score/total*100):0;
+  const scorebar=document.createElement('div');scorebar.className='regents-scorebar';
+  scorebar.innerHTML=`
+    <div class="regents-score-item"><div class="regents-score-num">${score}</div><div class="regents-score-lbl">Correct</div></div>
+    <div class="regents-score-item"><div class="regents-score-num">${total}</div><div class="regents-score-lbl">Total</div></div>
+    <div class="regents-score-item"><div class="regents-score-num">${streak}</div><div class="regents-score-lbl">Streak</div></div>
+    <div class="regents-progress-wrap">
+      <div style="font-size:.72rem;color:var(--muted)">Accuracy: ${pct}%</div>
+      <div class="regents-progress-bar"><div class="regents-progress-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  rp.appendChild(scorebar);
+
+  const qcard=document.createElement('div'); qcard.className='quiz-card';
+  const typeBadge=document.createElement('div'); typeBadge.className='quiz-qtype'; typeBadge.textContent=Q.type; qcard.appendChild(typeBadge);
+  const stem=document.createElement('div'); stem.className='quiz-stem'; stem.innerHTML=Q.stem; qcard.appendChild(stem);
+  const rxn=document.createElement('div'); rxn.className='quiz-reaction'; rxn.innerHTML=Q.reactionHTML; qcard.appendChild(rxn);
+
+  const optWrap=document.createElement('div'); optWrap.className='quiz-options';
+  Q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button'); btn.className='quiz-option';
+    btn.innerHTML=`<span class="opt-letter">${opt.letter}</span><span>${opt.text}</span>`;
+    btn.onclick=()=>handleRegentsAnswer(i,Q,optWrap,fbDiv,nextBtn,simWrap);
+    optWrap.appendChild(btn);
+  });
+  qcard.appendChild(optWrap);
+
+  const fbDiv=document.createElement('div'); fbDiv.className='quiz-feedback'; qcard.appendChild(fbDiv);
+  const nextBtn=document.createElement('button'); nextBtn.className='quiz-next-btn';
+  nextBtn.textContent='Next Question →'; nextBtn.onclick=()=>renderRegentsMode(); qcard.appendChild(nextBtn);
+  rp.appendChild(qcard);
+
+  const simWrap=document.createElement('div'); simWrap.className='regents-sim-wrap';
+  simWrap.innerHTML=`<div class="regents-sim-title">Reaction Animation</div>
+    <div class="sim-wrap" style="position:relative">
+      <canvas id="regentsCanvas" height="180" style="width:100%;display:block;border-radius:var(--radius-sm);background:#0a0c14;border:1px solid var(--border)"></canvas>
+      <div class="ppt-flash" id="regentsFlash"></div>
+    </div>
+    <div class="canvas-legend" id="regentsLegend" style="margin-top:6px"></div>`;
+  rp.appendChild(simWrap);
+}
+
+function handleRegentsAnswer(chosenIdx,Q,optWrap,fbDiv,nextBtn,simWrap){
+  if(State.regents.answered) return;
+  State.regents.answered=true;
+  State.regents.total++;
+  const correct=chosenIdx===Q.correctIdx;
+  if(correct){ State.regents.score++; State.regents.streak++; }
+  else { State.regents.streak=0; }
+
+  optWrap.querySelectorAll('.quiz-option').forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===Q.correctIdx) btn.classList.add('correct');
+    else if(i===chosenIdx&&!correct) btn.classList.add('wrong');
+  });
+
+  const correctEq = Q.R.hasReaction ? netIonicString(Q.R) : 'No reaction';
+  fbDiv.className=`quiz-feedback show ${correct?'ok':'err'}`;
+  fbDiv.innerHTML=`
+    <div class="fb-label">${correct?'✓ Correct!':'✗ Incorrect'}</div>
+    <div>${correct?Q.feedbackOk:Q.feedbackErr}</div>
+    <div class="fb-correct-eq">Net ionic: ${correctEq}</div>
+    <div class="fb-explanation"><strong>Explanation:</strong> ${Q.explanation}</div>
+    <div class="fb-validation">
+      <span class="fb-val-item">✔ atoms balanced</span>
+      <span class="fb-val-item">✔ charge balanced</span>
+      ${Q.R.hasReaction?'<span class="fb-val-item">✔ solid product identified</span>':''}
+    </div>
+    <div class="fb-rule"> ${Q.ruleHint}</div>`;
+
+  // Add Why? button to Regents feedback
+  const whyWrap = document.createElement('div');
+  whyWrap.style.marginTop = '10px';
+  const whyBtnR = document.createElement('button');
+  whyBtnR.className = 'why-btn';
+  whyBtnR.style.cssText = 'width:100%;justify-content:center;';
+  whyBtnR.innerHTML = '<span class="why-icon"></span> Explain the chemistry in detail';
+  const whyPanelR = document.createElement('div');
+  whyPanelR.className = 'why-panel';
+  whyPanelR.innerHTML = `
+    <div class="why-panel-header">
+      <span class="why-panel-title"> Deep Chemistry Explanation</span>
+      <button class="why-panel-close">✕</button>
+    </div>
+    ${buildWhyExplanation('regents_answer', Q.R, Q)}`;
+  whyPanelR.querySelector('.why-panel-close').onclick = () => {
+    whyPanelR.classList.remove('open');
+    whyBtnR.innerHTML = '<span class="why-icon"></span> Explain the chemistry in detail';
+  };
+  whyBtnR.onclick = () => {
+    const isOpen = whyPanelR.classList.toggle('open');
+    whyBtnR.innerHTML = isOpen
+      ? 'Hide explanation'
+      : '<span class="why-icon"></span> Explain the chemistry in detail';
+    if(isOpen) whyPanelR.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  whyWrap.appendChild(whyBtnR);
+  whyWrap.appendChild(whyPanelR);
+  fbDiv.appendChild(whyWrap);
+
+  nextBtn.classList.add('show');
+  simWrap.classList.add('show');
+  startRegentsSim(Q.R);
+}
+
+
+/* ================================================================
+   §11  PARTICLE SIMULATION
+================================================================ */
+
+/**
+ * drawBeakerScene — renders background + turbidity + sediment layer.
+ * turbidity : 0-1 milky cloudiness during nucleation
+ * zoneOpacity: 0-1 sediment layer opacity
+ */
+function drawBeakerScene(ctx, W, H, phase, hasPrecip, zoneOpacity, turbidity=0){
+  const ZONE_H  = Math.round(H * 0.20);
+  const zoneTop = H - ZONE_H;
+
+  // ── background solution ──────────────────────────────────────────
+  const solGrad = ctx.createLinearGradient(0,0,0,H);
+  if(hasPrecip && phase!=='swirl'){
+    solGrad.addColorStop(0,   '#0d1020');
+    solGrad.addColorStop(0.6, '#0c1230');
+    solGrad.addColorStop(1,   '#07090f');
+  } else {
+    solGrad.addColorStop(0, '#0d1120');
+    solGrad.addColorStop(1, '#070a14');
+  }
+  ctx.fillStyle=solGrad; ctx.fillRect(0,0,W,H);
+
+  // ── turbidity cloud (milky white fog during nucleation) ──────────
+  if(turbidity > 0){
+    // Full-column milky haze
+    const haze = ctx.createLinearGradient(0,0,0,H);
+    haze.addColorStop(0,   `rgba(210,220,230,${0.00})`);
+    haze.addColorStop(0.2, `rgba(210,220,230,${0.06 * turbidity})`);
+    haze.addColorStop(0.6, `rgba(200,210,225,${0.12 * turbidity})`);
+    haze.addColorStop(1,   `rgba(190,200,215,${0.07 * turbidity})`);
+    ctx.fillStyle=haze; ctx.fillRect(0,0,W,H);
+
+    // Slightly brighter nucleation cloud in the mid section
+    const cloud = ctx.createRadialGradient(W/2,H*0.55,0, W/2,H*0.55,W*0.55);
+    cloud.addColorStop(0,   `rgba(230,235,245,${0.18 * turbidity})`);
+    cloud.addColorStop(0.5, `rgba(215,220,235,${0.10 * turbidity})`);
+    cloud.addColorStop(1,   `rgba(200,210,225,0)`);
+    ctx.fillStyle=cloud; ctx.fillRect(0,0,W,H);
+  }
+
+  // ── sediment zone + wave boundary ───────────────────────────────
+  if(!hasPrecip || zoneOpacity<=0) return;
+
+  // Turbid halo above sediment
+  const turbH  = ZONE_H * 2.0;
+  const turbGr = ctx.createLinearGradient(0, zoneTop-turbH, 0, zoneTop);
+  turbGr.addColorStop(0, `rgba(180,140,60,0)`);
+  turbGr.addColorStop(1, `rgba(180,140,60,${0.09*zoneOpacity})`);
+  ctx.fillStyle=turbGr; ctx.fillRect(0, zoneTop-turbH, W, turbH);
+
+  // Sediment body
+  const zoneGrad = ctx.createLinearGradient(0,zoneTop,0,H);
+  zoneGrad.addColorStop(0,   `rgba(180,130,55,${0.10*zoneOpacity})`);
+  zoneGrad.addColorStop(0.4, `rgba(160,110,40,${0.22*zoneOpacity})`);
+  zoneGrad.addColorStop(1,   `rgba(120, 80,20,${0.38*zoneOpacity})`);
+  ctx.fillStyle=zoneGrad; ctx.fillRect(0,zoneTop,W,ZONE_H);
+
+  // Wavy sediment surface
+  const segs=24;
+  ctx.save();
+  ctx.globalAlpha = 0.65 * zoneOpacity;
+  ctx.strokeStyle = 'rgba(215,165,75,0.9)';
+  ctx.lineWidth   = 1.5;
+  ctx.shadowBlur  = 6; ctx.shadowColor='rgba(215,165,75,0.4)';
+  ctx.beginPath();
+  for(let i=0;i<=segs;i++){
+    const x    = (W/segs)*i;
+    const wave = Math.sin(i*1.8)*2.8 + Math.cos(i*3.1)*1.4;
+    i===0 ? ctx.moveTo(x,zoneTop+wave) : ctx.lineTo(x,zoneTop+wave);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Sediment fill below wave
+  ctx.save();
+  ctx.globalAlpha = zoneOpacity;
+  const sedGrad = ctx.createLinearGradient(0,zoneTop+5,0,H);
+  sedGrad.addColorStop(0,   `rgba(200,150,58,0.15)`);
+  sedGrad.addColorStop(0.5, `rgba(170,120,40,0.22)`);
+  sedGrad.addColorStop(1,   `rgba(130, 85,25,0.32)`);
+  ctx.fillStyle=sedGrad;
+  ctx.beginPath(); ctx.moveTo(0,H);
+  for(let i=segs;i>=0;i--){
+    const x=(W/segs)*i, wave=Math.sin(i*1.8)*2.8+Math.cos(i*3.1)*1.4;
+    ctx.lineTo(x,zoneTop+wave);
+  }
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // Sparkle highlights on sediment
+  if(zoneOpacity > 0.45){
+    ctx.save();
+    ctx.globalAlpha = Math.min(1,(zoneOpacity-0.45)/0.55) * 0.55;
+    [[W*.12,H-8],[W*.28,H-14],[W*.45,H-6],[W*.63,H-18],[W*.79,H-10],[W*.91,H-5],
+     [W*.20,H-22],[W*.55,H-25],[W*.72,H-20],[W*.38,H-28],[W*.84,H-23]].forEach(([sx,sy])=>{
+      ctx.fillStyle='rgba(255,230,140,0.7)';
+      ctx.beginPath(); ctx.arc(sx,sy,1.2,0,Math.PI*2); ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  // Label
+  if(zoneOpacity > 0.45){
+    ctx.save();
+    ctx.globalAlpha = Math.min(1,(zoneOpacity-0.45)/0.55);
+    ctx.fillStyle='rgba(220,170,80,0.8)';
+    ctx.font='italic 10px sans-serif';
+    ctx.textAlign='right'; ctx.textBaseline='bottom';
+    ctx.fillText('solid precipitate ↓', W-8, H-4);
+    ctx.restore();
+  }
+}
+
+function drawParticle(ctx,p){
+  ctx.shadowBlur=9; ctx.shadowColor=p.color; ctx.fillStyle=p.color;
+  ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  const lbl=p.symbol.replace(/[⁺⁻²³⁴⁰¹⁵⁶⁷⁸⁹]/g,'').slice(0,3);
+  ctx.fillStyle='#000'; ctx.font='bold 6px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(lbl,p.x,p.y);
+}
+
+function flashMessage(elId, msg){
+  const el=document.getElementById(elId); if(!el) return;
+  el.textContent=msg; el.style.opacity='1';
+  setTimeout(()=>el.style.opacity='0', 2400);
+}
+
+let simCtx=null,simAnimId=null,simParticles=[],simPhase='empty',simFrame=0;
+
+/* ── Phase timeline (frames @ ~60fps) ──────────────────────────────
+   swirl    0  → 80   ions swirl, velocity bias toward circle
+   turbid  80  → 150  cloudiness grows; ppt ions start trembling
+   cluster 150 → 220  ppt ions attract toward 2-3 cluster nuclei mid-water
+   settle  220 → 340  clusters fall under gravity to sediment zone
+   done    340 +       spectators dim; precipitate settled
+──────────────────────────────────────────────────────────────────── */
+const SIM_T = {SWIRL:80, TURBID:150, CLUSTER:220, SETTLE:340};
+
+function startSimulation(){
+  const canvas=document.getElementById('simCanvas');
+  simCtx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth; canvas.height=300;
+  cancelAnimationFrame(simAnimId);
+  simParticles=[]; simPhase='swirl'; simFrame=0;
+  const R=State.reaction, W=canvas.width, H=canvas.height;
+
+  [...R.compA.ions,...R.compB.ions].forEach(ion=>{
+    const color=cssVar(`--color-${ion.id}`);
+    for(let i=0;i<Math.min(ion.count*8,14);i++){
+      // Spread initial positions across the full beaker width in two halves
+      // (A ions on left, B ions on right) — they merge during swirl
+      const half = R.compA.ions.includes(ion) ? 0 : 1;
+      const x = half===0
+        ? W*0.05 + Math.random()*W*0.42
+        : W*0.53 + Math.random()*W*0.42;
+      simParticles.push({
+        x, y: H*0.08 + Math.random()*(H*0.72),
+        vx:(Math.random()-.5)*2.2, vy:(Math.random()-.5)*2.2,
+        r:7, color, id:ion.id, symbol:ion.symbol,
+        spectator: R.spectatorIds?.includes(ion.id)??false,
+        settled:false, targetX:0, targetY:0,
+        clusterX:0, clusterY:0,   // assigned at cluster phase
+        angle: Math.random()*Math.PI*2, // for swirl orbit
+        orbitR: 30+Math.random()*60,
+      });
+    }
+  });
+  renderSimLegend(); setSimStatus('Mixing solutions...');
+  runSimFrame();
+}
+
+function runSimFrame(){
+  const canvas=document.getElementById('simCanvas');
+  const W=canvas.width, H=canvas.height;
+  const ZONE_H=Math.round(H*0.20), ZONE_TOP=H-ZONE_H;
+  const R=State.reaction;
+  const hasPrecip = R?.hasReaction??false;
+  simFrame++;
+
+  // ── Phase transitions ────────────────────────────────────────────
+  if(simFrame===SIM_T.SWIRL && hasPrecip){
+    simPhase='turbid';
+    setSimStatus('Ions colliding — cloudiness forming...');
+  }
+  if(simFrame===SIM_T.SWIRL && !hasPrecip){
+    simPhase='done';
+    setSimStatus('✅ All ions remain dissolved — no reaction occurs.');
+  }
+  if(simFrame===SIM_T.TURBID && hasPrecip){
+    simPhase='cluster';
+    setSimStatus('Insoluble ions bonding — clusters forming...');
+    const pptName = R.precipitates.map(p=>p.formula+'(s)').join(', ');
+    flashMessage('simFlash',`${pptName} nucleating...`);
+    // Assign 2-3 cluster nuclei positions in the mid-upper water column
+    const nuclei = [
+      {x:W*0.28, y:H*0.35},
+      {x:W*0.72, y:H*0.30},
+      {x:W*0.50, y:H*0.50},
+    ];
+    simParticles.filter(p=>!p.spectator).forEach((p,i)=>{
+      const nuc = nuclei[i % nuclei.length];
+      // Scatter them slightly around the nucleus
+      p.clusterX = nuc.x + (Math.random()-.5)*W*0.14;
+      p.clusterY = nuc.y + (Math.random()-.5)*H*0.14;
+    });
+  }
+  if(simFrame===SIM_T.CLUSTER && hasPrecip){
+    simPhase='settle';
+    setSimStatus('⬇️ Precipitate settling to the bottom...');
+    flashMessage('simFlash',`${R.precipitates.map(p=>p.formula+'(s)').join(', ')} precipitating ↓`);
+    // Final resting spots — packed row(s) at the bottom zone
+    simParticles.filter(p=>!p.spectator).forEach((p,i)=>{
+      p.targetX = W*0.06 + (i%16)*((W*0.88)/16);
+      p.targetY = H - 8  - Math.floor(i/16)*13;
+    });
+  }
+  if(simFrame===SIM_T.SETTLE){
+    simPhase='done';
+    setSimStatus(hasPrecip
+      ?'✅ Precipitate settled! Spectator ions remain dissolved.'
+      :'✅ All ions dissolved — no reaction.');
+  }
+
+  // ── Draw background ──────────────────────────────────────────────
+  const turbidity   = hasPrecip ? Math.min(1, Math.max(0,
+    simFrame < SIM_T.SWIRL  ? 0 :
+    simFrame < SIM_T.TURBID ? (simFrame-SIM_T.SWIRL)/(SIM_T.TURBID-SIM_T.SWIRL) :
+    simFrame < SIM_T.CLUSTER? 1 :
+    simFrame < SIM_T.SETTLE ? 1 - (simFrame-SIM_T.CLUSTER)/(SIM_T.SETTLE-SIM_T.CLUSTER)*0.7 : 0.3
+  )) : 0;
+  const zoneOpacity = hasPrecip ? Math.min(1,Math.max(0,
+    (simFrame - SIM_T.CLUSTER) / (SIM_T.SETTLE - SIM_T.CLUSTER)
+  )) : 0;
+  drawBeakerScene(simCtx,W,H,simPhase,hasPrecip,zoneOpacity,turbidity);
+
+  // ── Update particles ─────────────────────────────────────────────
+  const cx=W/2, cy=H*0.45; // swirl center
+  simParticles.forEach(p=>{
+    if(p.settled) {
+      // settled ppt: just sit there with a tiny wobble
+      p.x += (Math.random()-.5)*0.15;
+      p.y += (Math.random()-.5)*0.15;
+    } else if(simPhase==='swirl' || (simPhase==='turbid' && p.spectator)){
+      // ── Brownian + swirl bias ──
+      const dx=cx-p.x, dy=cy-p.y, dist=Math.sqrt(dx*dx+dy*dy)||1;
+      // Tangential direction (perpendicular to radial)
+      const tx=-dy/dist, ty=dx/dist;
+      const swirlStr = simPhase==='swirl' ? 0.22 : 0.08;
+      p.vx += tx*swirlStr + (Math.random()-.5)*0.35;
+      p.vy += ty*swirlStr + (Math.random()-.5)*0.35;
+      p.vx *= 0.94; p.vy *= 0.94;
+      // Speed cap
+      const spd=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+      if(spd>2.6){p.vx=p.vx/spd*2.6;p.vy=p.vy/spd*2.6;}
+      p.x+=p.vx; p.y+=p.vy;
+      const maxY=H*0.88;
+      if(p.x<p.r){p.x=p.r;p.vx*=-1;} if(p.x>W-p.r){p.x=W-p.r;p.vx*=-1;}
+      if(p.y<p.r){p.y=p.r;p.vy*=-1;} if(p.y>maxY){p.y=maxY;p.vy*=-1;}
+    } else if(simPhase==='turbid' && !p.spectator){
+      // ── Ppt ions: trembling, slowing down ──
+      p.vx += (Math.random()-.5)*0.5;
+      p.vy += (Math.random()-.5)*0.5;
+      p.vx *= 0.88; p.vy *= 0.88; // more drag — they're slowing
+      p.x+=p.vx; p.y+=p.vy;
+      const maxY=H*0.82;
+      if(p.x<p.r){p.x=p.r;p.vx*=-1;} if(p.x>W-p.r){p.x=W-p.r;p.vx*=-1;}
+      if(p.y<p.r){p.y=p.r;p.vy*=-1;} if(p.y>maxY){p.y=maxY;p.vy*=-1;}
+    } else if(simPhase==='cluster' && !p.spectator){
+      // ── Ppt ions: attracted to cluster nucleus ──
+      const dx=p.clusterX-p.x, dy=p.clusterY-p.y;
+      p.vx += dx*0.04 + (Math.random()-.5)*0.25;
+      p.vy += dy*0.04 + (Math.random()-.5)*0.25;
+      p.vx *= 0.88; p.vy *= 0.88;
+      p.x+=p.vx; p.y+=p.vy;
+      if(Math.abs(dx)<2.5 && Math.abs(dy)<2.5){
+        // locked to cluster — just tremble
+        p.x=p.clusterX+(Math.random()-.5)*1.5;
+        p.y=p.clusterY+(Math.random()-.5)*1.5;
+      }
+    } else if(simPhase==='settle' && !p.spectator){
+      // ── Ppt ions: fall to sediment zone ──
+      p.x+=(p.targetX-p.x)*0.045 + (Math.random()-.5)*0.5;
+      p.y+=(p.targetY-p.y)*0.055 + (Math.random()-.5)*0.3;
+      if(Math.abs(p.targetX-p.x)<2&&Math.abs(p.targetY-p.y)<2) p.settled=true;
+    } else if(!p.spectator && simPhase==='done' && hasPrecip){
+      // Ppt ion that somehow wasn't marked settled yet — snap it now
+      p.settled=true;
+    } else {
+      // FREE BROWNIAN MOTION — applies to:
+      //   • all spectator ions at all times
+      //   • all ions when no precipitate forms (hasPrecip=false)
+      //   • non-ppt aqueous ions in any phase
+      p.vx += (Math.random()-.5)*0.32; p.vy += (Math.random()-.5)*0.32;
+      p.vx *= 0.94; p.vy *= 0.94;
+      // Keep speed reasonable
+      const spd2=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+      if(spd2>2.2){p.vx=p.vx/spd2*2.2;p.vy=p.vy/spd2*2.2;}
+      p.x+=p.vx; p.y+=p.vy;
+      // Spectators stay above sediment zone when precipitate present
+      const maxY = (hasPrecip && simPhase==='done') ? ZONE_TOP-p.r-2 : H*0.87;
+      if(p.x<p.r){p.x=p.r;p.vx*=-1;} if(p.x>W-p.r){p.x=W-p.r;p.vx*=-1;}
+      if(p.y<p.r){p.y=p.r;p.vy*=-1;} if(p.y>maxY){p.y=maxY;p.vy*=-1;}
+    }
+
+    // ── Draw particle ───────────────────────────────────────────────
+    // Ppt ions grow slightly as they cluster/settle for visual weight
+    let drawR = p.r;
+    if(!p.spectator && simPhase==='cluster') drawR = p.r * 1.15;
+    if(!p.spectator && simPhase==='settle')  drawR = p.r * 1.25;
+    if(p.settled)                             drawR = p.r * 1.30;
+
+    // Spectators and aqueous ions always render at full opacity —
+    // they are active dissolved species, not ghosts.
+    simCtx.globalAlpha = 1;
+    drawParticleR(simCtx, p, drawR);
+    simCtx.globalAlpha = 1;
+  });
+
+  simAnimId=requestAnimationFrame(runSimFrame);
+}
+
+/** drawParticleR — like drawParticle but with explicit radius override */
+function drawParticleR(ctx, p, r){
+  ctx.shadowBlur=9; ctx.shadowColor=p.color; ctx.fillStyle=p.color;
+  ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  const lbl=p.symbol.replace(/[⁺⁻²³⁴⁰¹⁵⁶⁷⁸⁹]/g,'').slice(0,3);
+  ctx.fillStyle='#000'; ctx.font=`bold ${Math.max(5,Math.round(r*0.82))}px sans-serif`;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(lbl,p.x,p.y);
+}
+
+let regSimCtx=null,regSimId=null,regSimParticles=[],regSimPhase='mixing',regSimFrame=0;
+
+function startRegentsSim(R){
+  const canvas=document.getElementById('regentsCanvas'); if(!canvas) return;
+  regSimCtx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth; canvas.height=180;
+  cancelAnimationFrame(regSimId);
+  regSimParticles=[]; regSimPhase='mixing'; regSimFrame=0;
+  const W=canvas.width, H=canvas.height;
+  [...R.compA.ions,...R.compB.ions].forEach(ion=>{
+    const color=cssVar(`--color-${ion.id}`);
+    for(let i=0;i<Math.min(ion.count*5,10);i++){
+      regSimParticles.push({x:Math.random()*W,y:Math.random()*(H*.65),
+        vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4,
+        r:6,color,id:ion.id,symbol:ion.symbol,
+        spectator:R.spectatorIds?.includes(ion.id)??false,
+        settled:false,targetX:0,targetY:0});
+    }
+  });
+  const seen=new Set();
+  document.getElementById('regentsLegend').innerHTML=[...R.compA.ions,...R.compB.ions]
+    .filter(ion=>{if(seen.has(ion.id))return false;seen.add(ion.id);return true;})
+    .map(ion=>`<div class="legend-item"><div class="legend-dot" style="background:${cssVar('--color-'+ion.id)}"></div>${ion.symbol}</div>`)
+    .join('');
+  runRegentsFrame(R);
+}
+
+function runRegentsFrame(R){
+  const canvas=document.getElementById('regentsCanvas'); if(!canvas){cancelAnimationFrame(regSimId);return;}
+  const W=canvas.width,H=canvas.height;
+  const ZONE_H=Math.round(H*0.22),ZONE_TOP=H-ZONE_H;
+  regSimFrame++;
+  // Compact 3-phase: mix(0-50) turbid(50-100) settle(100-200) done(200+)
+  if(regSimFrame===50&&R.hasReaction){
+    regSimPhase='turbid';
+    regSimParticles.filter(p=>!p.spectator).forEach(p=>{p.vx*=0.4;p.vy*=0.4;});
+  }
+  if(regSimFrame===100&&R.hasReaction){
+    regSimPhase='precipitating';
+    const pptName=R.precipitates.map(p=>p.formula+'(s)').join(', ');
+    flashMessage('regentsFlash',`${pptName} precipitating ↓`);
+    regSimParticles.filter(p=>!p.spectator).forEach((p,i)=>{
+      p.targetX=W*0.06+(i%10)*((W*0.88)/10);
+      p.targetY=H-7-Math.floor(i/10)*12;
+    });
+  }
+  if(regSimFrame===200) regSimPhase='done';
+  const hasPrecip=R.hasReaction;
+  const turbidity = hasPrecip ? Math.min(1,Math.max(0,
+    regSimFrame<50  ? 0 :
+    regSimFrame<100 ? (regSimFrame-50)/50 :
+    regSimFrame<150 ? 1-(regSimFrame-100)/100 : 0
+  )) : 0;
+  const zoneOpacity=hasPrecip?Math.min(1,Math.max(0,(regSimFrame-100)/60)):0;
+  drawBeakerScene(regSimCtx,W,H,regSimPhase,hasPrecip,zoneOpacity,turbidity);
+  regSimParticles.forEach(p=>{
+    if(regSimPhase==='precipitating'&&!p.spectator&&!p.settled){
+      p.x+=(p.targetX-p.x)*.06+(Math.random()-.5)*0.4;
+      p.y+=(p.targetY-p.y)*.06+(Math.random()-.5)*0.3;
+      if(Math.abs(p.targetX-p.x)<1.5&&Math.abs(p.targetY-p.y)<1.5)p.settled=true;
+    } else if(regSimPhase==='turbid'&&!p.spectator){
+      p.vx+=(Math.random()-.5)*.4;p.vy+=(Math.random()-.5)*.4;p.vx*=.86;p.vy*=.86;
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<p.r){p.x=p.r;p.vx*=-1;}if(p.x>W-p.r){p.x=W-p.r;p.vx*=-1;}
+      if(p.y<p.r){p.y=p.r;p.vy*=-1;}if(p.y>H*.8){p.y=H*.8;p.vy*=-1;}
+    } else if(!p.settled){
+      p.x+=p.vx;p.y+=p.vy;
+      p.vx+=(Math.random()-.5)*.3;p.vy+=(Math.random()-.5)*.3;p.vx*=.95;p.vy*=.95;
+      const maxY=(regSimPhase==='mixing'||regSimPhase==='turbid'||!hasPrecip)?H*.8:ZONE_TOP-p.r-3;
+      if(p.x<p.r){p.x=p.r;p.vx*=-1;}if(p.x>W-p.r){p.x=W-p.r;p.vx*=-1;}
+      if(p.y<p.r){p.y=p.r;p.vy*=-1;}if(p.y>maxY){p.y=maxY;p.vy*=-1;}
+    }
+    const drawR = (!p.spectator&&p.settled) ? p.r*1.25 : p.r;
+    // Spectators stay at full alpha — they are still dissolved ions
+    regSimCtx.globalAlpha = 1;
+    drawParticleR(regSimCtx,p,drawR); regSimCtx.globalAlpha=1;
+  });
+  regSimId=requestAnimationFrame(()=>runRegentsFrame(R));
+}
+
+function renderSimLegend(){
+  const R=State.reaction; if(!R) return;
+  const seen=new Set();
+  document.getElementById('simLegend').innerHTML=[...R.compA.ions,...R.compB.ions]
+    .filter(ion=>{if(seen.has(ion.id))return false;seen.add(ion.id);return true;})
+    .map(ion=>`<div class="legend-item"><div class="legend-dot" style="background:${cssVar('--color-'+ion.id)}"></div>${ion.symbol}</div>`)
+    .join('');
+}
+function setSimStatus(msg){document.getElementById('simStatus').innerHTML=msg;}
+
+
+/* ================================================================
+   §12  APP CONTROL
+================================================================ */
+function setTeacherMode(on){
+  State.teacherMode=on;
+  document.getElementById('appBody').classList.toggle('theme-teacher',on);
+  document.getElementById('labelStudent').classList.toggle('active',!on);
+  document.getElementById('labelTeacher').classList.toggle('active', on);
+  if(State.reaction&&State.appMode==='guided'){
+    if(on){State.mcAnswered=true;State.currentStep=State.reaction.hasReaction?8:5;}
+    renderAllSteps(); renderJumpGrid();
+  }
+  if(State.appMode==='mistake') renderMistakeMode();
+}
+
+function setAppMode(mode){
+  State.appMode=mode;
+  const body=document.getElementById('appBody');
+  if(mode==='regents'){body.classList.remove('theme-teacher');body.classList.add('theme-regents');}
+  else if(!State.teacherMode){body.classList.remove('theme-regents','theme-teacher');}
+  else{body.classList.remove('theme-regents');body.classList.add('theme-teacher');}
+
+  ['btnGuided','btnMistake','btnRegents'].forEach(id=>{
+    const key=id.replace('btn','').toLowerCase();
+    document.getElementById(id).classList.toggle('active',key===mode);
+  });
+
+  const leftVis=mode!=='regents';
+  document.getElementById('leftPanel').style.display=leftVis?'flex':'none';
+  document.getElementById('rightPanel').style.display=leftVis?'flex':'none';
+  document.getElementById('stepsContainer').style.display=mode==='regents'?'none':'block';
+  document.getElementById('progressFill').parentElement.parentElement.style.display=mode==='regents'?'none':'block';
+  document.getElementById('regentsPanel').style.display=mode==='regents'?'flex':'none';
+  document.querySelector('.regents-badge').style.display=mode==='regents'?'flex':'none';
+
+  cancelAnimationFrame(regSimId);
+  if(mode==='guided')      resetLab();
+  else if(mode==='mistake'){State.mistakeIndex=0;renderMistakeMode();}
+  else if(mode==='regents'){State.regents={score:0,total:0,streak:0,currentQ:null,answered:false};renderRegentsMode();}
+}
+
+function randomReaction(){
+  const keys=Object.keys(COMPOUNDS); let kA,kB,tries=0;
+  do{kA=keys[Math.floor(Math.random()*keys.length)];kB=keys[Math.floor(Math.random()*keys.length)];tries++;}
+  while((kA===kB||!runReaction(kA,kB).hasReaction)&&tries<50);
+  document.getElementById('compA').value=kA;
+  document.getElementById('compB').value=kB;
+  State.keyA=kA;State.keyB=kB;
+  onCompoundChange();startReaction();
+}
+
+function resetLab(){
+  cancelAnimationFrame(simAnimId);cancelAnimationFrame(regSimId);
+  State.reaction=null;State.currentStep=0;State.mcAnswered=false;
+  State.tableFShownForStep3=false;
+  State.step3Predictions={};
+  State.step3LastHighlight=null;
+  closeTFModal();
+  document.getElementById('stepsContainer').style.display='block';
+  document.getElementById('stepsContainer').innerHTML=
+    `<div class="card" style="text-align:center;padding:30px;color:var(--muted)">
+      Select two compounds and click <strong>Mix Solutions</strong> to begin.</div>`;
+  document.getElementById('progressFill').parentElement.parentElement.style.display='block';
+  document.getElementById('regentsPanel').style.display='none';
+  setProgress(0,8);
+  const canvas=document.getElementById('simCanvas');
+  canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+  setSimStatus('Select compounds and mix to start.');
+  document.getElementById('simLegend').innerHTML='';
+  renderSolubilityRulesSidebar();renderJumpGrid();
+}
+
+function cssVar(name){
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim()||'#a78bfa';
+}
+
+
+/* ================================================================
+   §13  TABLE F PANEL
+================================================================ */
+
+// Rule card definitions — maps SOLUBILITY_RULES ids → display config
+const TABLE_F_CARDS = [
+  {
+    section:'Always Soluble',
+    rules:[
+      { id:'nitrate',  cls:'always-soluble',
+        ion:'Nitrates (NO₃⁻)',
+        rule:'All nitrates are soluble — no exceptions.',
+        exc:null, },
+      { id:'group1',   cls:'always-soluble',
+        ion:'Group 1 ions & NH₄⁺',
+        rule:'All Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, and NH₄⁺ compounds are soluble — no exceptions.',
+        exc:null, },
+    ]
+  },
+  {
+    section:'Soluble — with Exceptions',
+    rules:[
+      { id:'chloride', cls:'soluble-exc',
+        ion:'Chlorides / Halides (Cl⁻, Br⁻, I⁻)',
+        rule:'Chlorides, bromides, and iodides are generally soluble.',
+        exc:'⚠️ Insoluble when paired with: Ag⁺, Pb²⁺, Hg₂²⁺', },
+      { id:'sulfate',  cls:'soluble-exc',
+        ion:'Sulfates (SO₄²⁻)',
+        rule:'Sulfates are generally soluble.',
+        exc:'⚠️ Insoluble when paired with: Ba²⁺, Sr²⁺, Pb²⁺, Ca²⁺', },
+    ]
+  },
+  {
+    section:'Insoluble — with Exceptions',
+    rules:[
+      { id:'carbonate', cls:'insol-exc',
+        ion:'Carbonates (CO₃²⁻)',
+        rule:'Carbonates are generally insoluble — precipitate forms.',
+        exc:'✓ Soluble when paired with: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, NH₄⁺', },
+      { id:'phosphate', cls:'insol-exc',
+        ion:'Phosphates (PO₄³⁻)',
+        rule:'Phosphates are generally insoluble — precipitate forms.',
+        exc:'✓ Soluble when paired with: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, NH₄⁺', },
+      { id:'hydroxide', cls:'insol-exc',
+        ion:'Hydroxides (OH⁻)',
+        rule:'Hydroxides are generally insoluble — precipitate forms.',
+        exc:'✓ Soluble when paired with: Li⁺, Na⁺, K⁺, Rb⁺, Cs⁺, NH₄⁺, Ba²⁺, Sr²⁺, Ca²⁺', },
+    ]
+  },
+  {
+    section:'Default',
+    rules:[
+      { id:'default', cls:'always-soluble',
+        ion:'All other compounds',
+        rule:'Soluble by default when no specific rule applies.',
+        exc:null, },
+    ]
+  },
+];
+
+function renderTableFPanel(highlightId=null, appliedMsg=null){
+  const body = document.getElementById('tableFBody');
+  if(!body) return;
+  let html = '';
+
+  // Applied-rule banner
+  html += `<div class="tablef-applied ${appliedMsg?'show':''}" id="tableFApplied">
+    ${appliedMsg ? `<div class="tablef-applied-label"> Applied Rule</div>${appliedMsg}` : ''}
+  </div>`;
+
+  TABLE_F_CARDS.forEach(section => {
+    html += `<div class="tablef-section-label">${section.section}</div>`;
+    section.rules.forEach(card => {
+      const hl = card.id === highlightId ? ' highlighted' : '';
+      html += `<div class="tablef-rule-card ${card.cls}${hl}" id="tfcard-${card.id}">
+        <div class="rc-ion">${card.ion}</div>
+        <div class="rc-rule">${card.rule}</div>
+        ${card.exc ? `<span class="rc-exc">${card.exc}</span>` : ''}
+      </div>`;
+    });
+  });
+
+  body.innerHTML = html;
+}
+
+function openTableF(){
+  document.getElementById('tableFOverlay').classList.add('open');
+  document.getElementById('tableFPanel').classList.add('open');
+  // If a reaction is loaded, re-render with current highlight
+  const R = State.reaction;
+  if(R && R.hasReaction){
+    const ruleId = R.sol1.soluble ? R.sol2.ruleId : R.sol1.ruleId;
+    const appliedMsg = buildTableFMessage(R);
+    renderTableFPanel(ruleId, appliedMsg);
+  } else {
+    renderTableFPanel();
+  }
+  // Scroll highlighted card into view after animation
+  setTimeout(()=>{
+    const el = document.querySelector('.tablef-rule-card.highlighted');
+    if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }, 320);
+}
+
+function closeTableF(){
+  document.getElementById('tableFOverlay').classList.remove('open');
+  document.getElementById('tableFPanel').classList.remove('open');
+}
+
+// Close on Escape
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeTableF(); });
+
+/**
+ * buildTableFMessage(R) — generates the "Applied rule: …" message shown in the panel.
+ */
+function buildTableFMessage(R){
+  if(!R || !R.hasReaction) return null;
+  const ppt = R.precipitates[0];
+  if(!ppt) return null;
+  const ruleObj = SOLUBILITY_RULES.find(r => r.id === ppt.solubility.ruleId) ?? SOLUBILITY_RULES.at(-1);
+  const formula = ppt.formula;
+  // Build a student-facing sentence
+  const msgs = {
+    nitrate:   ()=>`All nitrates are soluble — ${formula} would stay dissolved.`,
+    group1:    ()=>`Group 1 / NH₄⁺ compounds are always soluble — ${formula} stays dissolved.`,
+    chloride:  ()=>`Chlorides are soluble <em>except</em> with Ag⁺, Pb²⁺, and Hg₂²⁺. Since the cation here is one of those exceptions, <strong>${formula}</strong> is <strong>insoluble</strong> → precipitate forms ↓`,
+    sulfate:   ()=>`Sulfates are soluble <em>except</em> with Ba²⁺, Sr²⁺, Pb²⁺, and Ca²⁺. The cation here triggers the exception, so <strong>${formula}</strong> is <strong>insoluble</strong> → precipitate forms ↓`,
+    hydroxide: ()=>`Hydroxides are insoluble except with Group 1 ions, NH₄⁺, Ba²⁺, Sr²⁺, and Ca²⁺. Here the cation is <em>not</em> an exception, so <strong>${formula}</strong> is <strong>insoluble</strong> → precipitate forms ↓`,
+    carbonate: ()=>`Carbonates are insoluble except with Group 1 ions and NH₄⁺. The cation here is not an exception, so <strong>${formula}</strong> is <strong>insoluble</strong> → precipitate forms ↓`,
+    phosphate: ()=>`Phosphates are insoluble except with Group 1 ions and NH₄⁺. The cation here is not an exception, so <strong>${formula}</strong> is <strong>insoluble</strong> → precipitate forms ↓`,
+    default:   ()=>`No specific Table F rule applies — this compound is soluble by default.`,
+  };
+  const fn = msgs[ppt.solubility.ruleId] ?? msgs.default;
+  return fn();
+}
+
+/**
+ * Called from renderSolubilityRulesSidebar — also updates Table F badge
+ * and silently re-renders the panel if it's already open.
+ */
+function updateTableFHighlight(highlightId, R){
+  // Badge: show dot when a rule was applied
+  const badge = document.getElementById('tfBadge');
+  if(badge) badge.classList.toggle('show', !!highlightId && highlightId !== 'default');
+
+  // If panel is open, update it live
+  const panel = document.getElementById('tableFPanel');
+  if(panel && panel.classList.contains('open')){
+    const msg = R ? buildTableFMessage(R) : null;
+    renderTableFPanel(highlightId, msg);
+    setTimeout(()=>{
+      const el = document.querySelector('.tablef-rule-card.highlighted');
+      if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }, 50);
+  }
+}
+
+
+/* ================================================================
+   §14  TABLE F CENTER MODAL
+================================================================ */
+
+let _tfmMinimised = false;
+
+function renderTFModal(highlightId=null){
+  const body = document.getElementById('tfmBody');
+  if(!body) return;
+
+  // Subtitle
+  const sub = document.getElementById('tfmSubtitle');
+  if(sub){
+    if(highlightId){
+      const ro = SOLUBILITY_RULES.find(r=>r.id===highlightId);
+      sub.textContent = ro
+        ? `Rule highlighted: ${ro.tableF}`
+        : 'Use this table to determine if each product is soluble or insoluble.';
+    } else {
+      sub.textContent = 'Consult the rules below, then make your prediction.';
+    }
+  }
+
+  // How-to guide — always shown at the top
+  const guide = `<div class="tfm-guide">
+    <div class="tfm-guide-title">How to Use Table F</div>
+    <ol class="tfm-guide-steps">
+      <li><span class="tfm-guide-step-n">1</span>Identify the <strong>anion</strong> in the compound.</li>
+      <li><span class="tfm-guide-step-n">2</span>Find the matching <strong>rule</strong> in the table below.</li>
+      <li><span class="tfm-guide-step-n">3</span>Check for <strong>exceptions</strong> — does the cation appear in the exceptions list?</li>
+    </ol>
+  </div>`;
+
+  // Rule cards
+  let cards = '';
+  TABLE_F_CARDS.forEach(section => {
+    cards += `<div class="tablef-section-label">${section.section}</div>`;
+    section.rules.forEach(card => {
+      const hl = card.id === highlightId ? ' highlighted' : '';
+      cards += `<div class="tablef-rule-card ${card.cls}${hl}" id="tfmcard-${card.id}">
+        <div class="rc-ion">${card.ion}</div>
+        <div class="rc-rule">${card.rule}</div>
+        ${card.exc ? `<span class="rc-exc">${card.exc}</span>` : ''}
+      </div>`;
+    });
+  });
+  body.innerHTML = guide + cards;
+}
+
+function openTFModal(highlightId=null){
+  _tfmMinimised = false;
+  const overlay = document.getElementById('tfmOverlay');
+  const modal   = document.getElementById('tfmModal');
+  const minBtn  = document.getElementById('tfmMinBtn');
+  if(!modal) return;
+  modal.classList.remove('minimised');
+  overlay.classList.add('open');
+  modal.classList.add('open');
+  if(minBtn) minBtn.innerHTML = '⊟ Minimise';
+  renderTFModal(highlightId);
+  // Scroll highlighted card into view after transition
+  setTimeout(()=>{
+    const el = modal.querySelector('.tablef-rule-card.highlighted');
+    if(el) el.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }, 300);
+}
+
+function closeTFModal(){
+  document.getElementById('tfmOverlay')?.classList.remove('open');
+  const modal = document.getElementById('tfmModal');
+  modal?.classList.remove('open','minimised');
+  _tfmMinimised = false;
+}
+
+function minimiseTFModal(){
+  const overlay = document.getElementById('tfmOverlay');
+  const modal   = document.getElementById('tfmModal');
+  const minBtn  = document.getElementById('tfmMinBtn');
+  if(!modal) return;
+  _tfmMinimised = !_tfmMinimised;
+  modal.classList.toggle('minimised', _tfmMinimised);
+  // When minimised, remove overlay so centre panel stays interactive
+  if(_tfmMinimised){
+    overlay.classList.remove('open');
+    if(minBtn) minBtn.innerHTML = '⊞ Expand';
+  } else {
+    overlay.classList.add('open');
+    if(minBtn) minBtn.innerHTML = '⊟ Minimise';
+    setTimeout(()=>{
+      const el = modal.querySelector('.tablef-rule-card.highlighted');
+      if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }, 260);
+  }
+}
+
+// Close on Escape (supplement existing handler — only closes TF modal if open)
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape'){
+    const modal = document.getElementById('tfmModal');
+    if(modal && modal.classList.contains('open')) closeTFModal();
+  }
+});
+
+window.addEventListener('load',()=>{
+  populateDropdowns();onCompoundChange();
+  renderTableFPanel();
+  const canvas=document.getElementById('simCanvas');
+  canvas.width=canvas.offsetWidth;canvas.height=300;
+  document.getElementById('stepsContainer').innerHTML=
+    `<div class="card" style="text-align:center;padding:30px;color:var(--muted)">
+      Select two compounds and click <strong>Mix Solutions</strong> to begin.</div>`;
+  renderJumpGrid();
+  document.querySelector('.regents-badge').style.display='none';
+});
+
+window.addEventListener('resize',()=>{
+  const c=document.getElementById('simCanvas');
+  c.width=c.offsetWidth;
+  const rc=document.getElementById('regentsCanvas');
+  if(rc) rc.width=rc.offsetWidth;
+});
+</script>
+
+<!-- ═══════ TABLE F PANEL ═══════ -->
+<div class="tablef-overlay" id="tableFOverlay" onclick="closeTableF()"></div>
+<div class="tablef-panel" id="tableFPanel" role="dialog" aria-modal="true" aria-label="Reference Table F">
+  <div class="tablef-header">
+    <div>
+      <div class="tablef-title"> Reference Table F</div>
+      <div class="tablef-subtitle">NYS Chemistry Solubility Guidelines</div>
+    </div>
+    <button class="tablef-close" onclick="closeTableF()" aria-label="Close">✕</button>
+  </div>
+  <div class="tablef-body" id="tableFBody">
+    <!-- populated by JS -->
+  </div>
+</div>
+
+
+<!-- ═══════ TABLE F CENTER MODAL (Step 3) ═══════ -->
+<div class="tfm-overlay" id="tfmOverlay" onclick="closeTFModal()"></div>
+<div class="tfm-modal"   id="tfmModal"   role="dialog" aria-modal="true" aria-label="Reference Table F">
+  <div class="tfm-header">
+    <span class="tfm-icon"></span>
+    <div class="tfm-title-block">
+      <div class="tfm-title">Reference Table F — Solubility Guidelines</div>
+      <div class="tfm-subtitle" id="tfmSubtitle">Use this table to determine if each product is soluble or insoluble.</div>
+    </div>
+    <div class="tfm-actions">
+      <button class="tfm-action-btn" id="tfmMinBtn" onclick="minimiseTFModal()" title="Minimise">⊟ Minimise</button>
+      <button class="tfm-close-btn"  id="tfmCloseBtn" onclick="closeTFModal()" title="Close">✕</button>
+    </div>
+  </div>
+  <div class="tfm-body" id="tfmBody"><!-- populated by JS --></div>
+</div>
+
+</body>
+</html>
